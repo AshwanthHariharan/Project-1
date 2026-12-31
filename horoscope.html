@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horoscope | OM Sri Sakthidharan Astro Research & Training Center</title>
+
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fbf2e1;
+    background-image: url('about-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    color: #10213b;
+    padding-left: 12.1%;
+    position: relative;
+  }
+
+  /* Desktop sidebar Tamil/Hindi adjustments */
+  html[lang="ta"] .nav-item,
+  html[lang="hi"] .nav-item {
+    font-family: 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(10px, 0.9vw, 15px);
+    padding: 0 clamp(3px, 0.45vw, 8px);
+    gap: clamp(3px, 0.4vw, 7px);
+    letter-spacing: 0;
+    line-height: 1.25;
+    overflow: visible;
+  }
+
+  html[lang="ta"] .nav-item i.nav-icon,
+  html[lang="hi"] .nav-item i.nav-icon {
+    font-size: clamp(10px, 0.9vw, 15px);
+    width: clamp(11px, 1vw, 17px);
+  }
+
+  @media (max-width: 1200px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+    }
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+      padding-left: 0;
+    }
+  }
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  .lang-switcher {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(11, 26, 46, 0.9);
+    border: 1.5px solid rgba(202, 160, 75, 0.65);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #e4d6b8;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover { background: rgba(245, 223, 164, 0.14); color: #f6e7c4; }
+
+  .lang-btn.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    box-shadow: 0 2px 8px rgba(212,168,74,0.4);
+  }
+
+  /* ===== FIXED LEFT SIDEBAR ===== */
+  .sidebar-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12.1%;
+    height: 100vh;
+    background: transparent;
+    border-right: none;
+    z-index: 100;
+    overflow: visible;
+  }
+
+  .brand {
+    position: absolute;
+    top: 15.6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .brand-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(10px, 1.05vw, 16px);
+    font-weight: 700;
+    color: #f6e7c4;
+  }
+  .brand-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(8px, 0.82vw, 13px);
+    color: #e4cf9f;
+  }
+
+  .nav-item {
+    position: absolute;
+    left: 5.5%;
+    width: 89%;
+    height: 4.2%;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.7vw, 12px);
+    padding: 0 clamp(6px, 0.85vw, 14px);
+    border-radius: 999px;
+    font-size: clamp(9px, 0.95vw, 16px);
+    font-weight: 500;
+    color: #e4d6b8;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: visible;
+    transition: background 0.2s, color 0.2s;
+    line-height: 1.2;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.14);
+    color: #f6e7c4;
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(9px, 1vw, 16px);
+    width: clamp(12px, 1.2vw, 20px);
+    text-align: center;
+    color: #e8d4a2;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(212,168,74,0.4);
+  }
+  .nav-item.active i.nav-icon { color: #071427; }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(6px, 0.64vw, 11px);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  /* 7 evenly spaced items from 28% to 64% */
+  .nav-home      { top: 28%; }
+  .nav-about     { top: 34%; }
+  .nav-services  { top: 40%; }
+  .nav-horoscope { top: 46%; }
+  .nav-blog      { top: 52%; }
+  .nav-gallery   { top: 58%; }
+  .nav-contact   { top: 64%; }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 130;
+    padding: 0;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-hero {
+    text-align: center;
+    margin-bottom: 42px;
+  }
+
+  .page-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    color: #7a5615;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .page-h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3.4vw, 42px);
+    font-weight: 700;
+    color: #0c1c36;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .page-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.25vw, 18px);
+    color: #23344f;
+    margin-bottom: 20px;
+  }
+
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+  .lotus-divider .line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b78d3b);
+  }
+  .lotus-divider .line.right {
+    background: linear-gradient(90deg, #b78d3b, transparent);
+  }
+  .lotus-divider svg { width: 26px; height: 17px; flex-shrink: 0; }
+
+  .section-grid { display: grid; gap: 26px; }
+
+  .card {
+    background: rgba(251, 242, 225, 0.92);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-dark {
+    background: rgba(251, 242, 225, 0.88);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-heading {
+    font-family: 'Lora', serif;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    color: #0c1c36;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-heading i { color: #b78d3b; font-size: 1.1em; }
+
+  .card-dark .card-heading { color: #0c1c36; }
+  .card-dark .card-heading i { color: #b78d3b; }
+
+  .card p {
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.02vw, 16px);
+    line-height: 1.68;
+    color: #23344f;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .card-dark p { color: #23344f; }
+
+  .styled-list {
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    margin-top: 8px;
+  }
+  .styled-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(13.5px, 1vw, 15.5px);
+    line-height: 1.55;
+    color: #23344f;
+  }
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #b78d3b;
+    font-size: 0.88em;
+  }
+
+  .card-dark .styled-list li { color: #23344f; }
+  .card-dark .styled-list li::before { color: #b78d3b; }
+
+  /* ===== CHIPS ===== */
+  .chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .chip {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(183, 141, 59, 0.14);
+    border: 1px solid rgba(183, 141, 59, 0.38);
+    font-size: clamp(12px, 0.92vw, 14px);
+    font-weight: 600;
+    color: #10213b;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 108, 43, 0.35);
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    color: #4f3a10;
+    line-height: 1.7;
+  }
+  .footer strong {
+    color: #0c1c36;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    body { padding-left: 0; }
+
+    .hamburger-btn {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    .lang-switcher { top: 12px; right: 12px; padding: 3px; }
+    .lang-btn { font-size: 11px; padding: 5px 10px; }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1px solid rgba(202, 160, 75, 0.35);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.55);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 120;
+      overflow-y: auto;
+    }
+
+    .sidebar-ui.open { transform: translateX(0); }
+
+    .brand {
+      position: static;
+      text-align: left;
+      margin-bottom: 14px;
+      padding: 0 10px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+
+    .nav-item {
+      position: relative;
+      left: auto;
+      top: auto !important;
+      width: 100%;
+      height: 48px;
+      font-size: 16px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item i.nav-icon { font-size: 16px; width: 22px; }
+    .nav-arrow { font-size: 11px; }
+
+    /* Larger Tamil/Hindi in drawer */
+    html[lang="ta"] .nav-item,
+    html[lang="hi"] .nav-item {
+      font-family: 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      padding: 0 14px;
+      gap: 12px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    html[lang="ta"] .nav-item i.nav-icon,
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 18px;
+      width: 24px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card, .card-dark { padding: 24px 22px; }
+  }
+
+  @media (max-width: 768px) {
+    .hamburger-btn {
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .page-container { padding: 56px 14px 64px; }
+    .page-h1 { font-size: clamp(20px, 5vw, 28px); }
+    .page-subtitle { font-size: clamp(12px, 3vw, 15px); }
+  }
+
+  @media (max-width: 540px) {
+    .page-container { padding: 52px 12px 64px; }
+    .card, .card-dark { padding: 18px 16px; border-radius: 14px; }
+    .nav-arrow { display: none; }
+    .lang-btn { font-size: 10px; padding: 4px 8px; }
+
+    html[lang="ta"] .nav-item,
+    html[lang="hi"] .nav-item {
+      font-size: 17px;
+    }
+    html[lang="ta"] .nav-item i.nav-icon,
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 17px;
+      width: 22px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="responsive.css?v=3"><link rel="icon" href="logo.webp"></head>
+<body>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+  <button class="lang-btn active" data-lang="en" type="button">English</button>
+  <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+  <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+
+<button class="hamburger-btn" id="hamburgerBtn" type="button" aria-controls="sidebarNav" aria-label="Open navigation" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<aside class="sidebar-ui" id="sidebarNav">
+  <div class="brand">
+    <div class="brand-title">OM SRI SAKTHIDHARAN</div>
+    <div class="brand-sub" data-i18n="brandSub">Astro Research &amp; Training Center</div>
+  </div>
+
+  <a href="index.html" class="nav-item nav-home"><i class="fa-solid fa-house nav-icon"></i><span data-i18n="home">Home</span></a>
+  <a href="about.html" class="nav-item nav-about"><i class="fa-regular fa-user nav-icon"></i><span data-i18n="about">About Us</span></a>
+  <a href="services.html" class="nav-item nav-services"><i class="fa-solid fa-star-of-david nav-icon"></i><span data-i18n="services">Services</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a>
+  <a href="horoscope.html" class="nav-item nav-horoscope active"><i class="fa-solid fa-dharmachakra nav-icon"></i><span data-i18n="horoscope">Horoscope</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a>
+  <a href="blog.html" class="nav-item nav-blog"><i class="fa-solid fa-award nav-icon"></i><span data-i18n="blog">Blog</span></a>
+  <a href="gallery.html" class="nav-item nav-gallery"><i class="fa-solid fa-images nav-icon"></i><span data-i18n="gallery">Gallery</span></a>
+  <a href="institute.html" class="nav-item"><i class="nav-icon fa-solid fa-book-open"></i><span data-word="institute"></span></a>
+  <a href="contact.html" class="nav-item nav-contact"><i class="fa-solid fa-phone nav-icon"></i><span data-i18n="contact">Contact</span></a>
+</aside>
+
+<main class="page-container">
+
+  <section class="page-hero">
+    <div class="page-eyebrow" data-i18n="eyebrow">Traditional astrology</div>
+    <h1 class="page-h1" data-i18n="h1">Horoscope &amp; Specialisations</h1>
+    <p class="page-subtitle" data-i18n="subtitle">Nadi astrology, KP system and traditional calculations</p>
+
+    <div class="lotus-divider">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 16" fill="#caa04b">
+        <path d="M12 1 C14 6 17 8 12 13 C7 8 10 6 12 1 Z"/>
+        <path d="M12 13 C9 8 4 9 2 13 C6 14 9 14 12 13 Z" opacity="0.8"/>
+        <path d="M12 13 C15 8 20 9 22 13 C18 14 15 14 12 13 Z" opacity="0.8"/>
+      </svg>
+      <div class="line right"></div>
+    </div>
+  </section>
+
+  <div class="section-grid">
+
+    <!-- SPECIALISATIONS -->
+    <section class="card-dark">
+      <h2 class="card-heading"><i class="fa-solid fa-dharmachakra"></i> <span data-i18n="specHeading">Astrology specialisations</span></h2>
+      <p data-i18n="specIntro">Our founder works with a broad spectrum of traditional and specialised astrological systems:</p>
+
+      <div class="chip-grid">
+        <span class="chip" data-i18n="c1">Traditional Vedic Astrology</span>
+        <span class="chip" data-i18n="c2">KP System Astrology</span>
+        <span class="chip" data-i18n="c3">Nadi Astrology</span>
+        <span class="chip" data-i18n="c4">Medical Astrology</span>
+        <span class="chip" data-i18n="c5">Palmistry</span>
+        <span class="chip" data-i18n="c6">Vastu Shastra</span>
+        <span class="chip" data-i18n="c7">Numerology</span>
+        <span class="chip" data-i18n="c8">Prasannam Astrology</span>
+        <span class="chip" data-i18n="c9">Vedic Wisdom</span>
+        <span class="chip" data-i18n="c10">Yantra Studies</span>
+      </div>
+    </section>
+
+    <!-- NADI & CALCULATION -->
+    <div class="two-col">
+      <section class="card">
+        <h2 class="card-heading"><i class="fa-solid fa-scroll"></i> <span data-i18n="nadiHeading">Nadi Astrology Systems</span></h2>
+        <ul class="styled-list">
+          <li data-i18n="n1">Pirugu Nanthi Nadi</li>
+          <li data-i18n="n2">Saptha Rishi Nadi</li>
+          <li data-i18n="n3">Chandra Nadi</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-heading"><i class="fa-solid fa-calculator"></i> <span data-i18n="calcHeading">Traditional Calculation &amp; Horoscope Preparation</span></h2>
+        <ul class="styled-list">
+          <li data-i18n="calc1">Vakkiya Panchangam methodology</li>
+          <li data-i18n="calc2">Thirukanitha Panchangam methodology</li>
+          <li data-i18n="calc3">Hormani method</li>
+          <li data-i18n="calc4">Horoscope preparation and interpretation</li>
+          <li data-i18n="calc5">Marriage compatibility using Papa-Dosha Samyam</li>
+          <li data-i18n="calc6">Star-based marriage compatibility methods</li>
+        </ul>
+      </section>
+    </div>
+
+    </div>
+<footer class="footer">
+    <strong data-i18n="footerStrong">OM SRI SAKTHIDHARAN ASTRO RESEARCH &amp; TRAINING CENTER</strong><br>
+    <span data-i18n="footer">Thirumana Thagaval Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India</span>
+  </footer>
+
+</main>
+
+<script src="center.js?v=3"></script>
+<script>
+  const translations = {
+    en: {
+      brandSub: 'Astro Research & Training Center',
+      home: 'Home', about: 'About Us', services: 'Services', horoscope: 'Horoscope', blog: 'Blog', gallery: 'Gallery', contact: 'Contact',
+      eyebrow: 'Traditional astrology',
+      h1: 'Horoscope & Specialisations',
+      subtitle: 'Nadi astrology, KP system and traditional calculations',
+      specHeading: 'Astrology specialisations',
+      specIntro: 'Our founder works with a broad spectrum of traditional and specialised astrological systems:',
+      c1: 'Traditional Vedic Astrology', c2: 'KP System Astrology', c3: 'Nadi Astrology', c4: 'Medical Astrology', c5: 'Palmistry',
+      c6: 'Vastu Shastra', c7: 'Numerology', c8: 'Prasannam Astrology', c9: 'Vedic Wisdom', c10: 'Yantra Studies',
+      nadiHeading: 'Nadi Astrology Systems',
+      n1: 'Pirugu Nanthi Nadi', n2: 'Saptha Rishi Nadi', n3: 'Chandra Nadi',
+      calcHeading: 'Traditional Calculation & Horoscope Preparation',
+      calc1: 'Vakkiya Panchangam methodology',
+      calc2: 'Thirukanitha Panchangam methodology',
+      calc3: 'Hormani method',
+      calc4: 'Horoscope preparation and interpretation',
+      calc5: 'Marriage compatibility using Papa-Dosha Samyam',
+      calc6: 'Star-based marriage compatibility methods',
+      footerStrong: 'OM SRI SAKTHIDHARAN ASTRO RESEARCH & TRAINING CENTER',
+      footer: 'Thirumana Thagaval Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India'
+    },
+
+    ta: {
+      brandSub: 'ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      home: 'முகப்பு', about: 'எங்களைப் பற்றி', services: 'சேவைகள்', horoscope: 'ஜாதகம்', blog: 'வலைப்பதிவு', gallery: 'படத்தொகுப்பு', contact: 'தொடர்பு',
+      eyebrow: 'பாரம்பரிய ஜோதிடம்',
+      h1: 'ஜாதகம் & சிறப்புத் துறைகள்',
+      subtitle: 'நாடி ஜோதிடம், கேபி முறை மற்றும் பாரம்பரிய கணிப்புகள்',
+      specHeading: 'ஜோதிடச் சிறப்புப் பிரிவுகள்',
+      specIntro: 'எங்கள் நிறுவனர் பாரம்பரிய மற்றும் சிறப்பு ஜோதிட அமைப்புகளின் பரந்த அளவில் பணியாற்றுகிறார்:',
+      c1: 'பாரம்பரிய வேத ஜோதிடம்', c2: 'KP முறை ஜோதிடம்', c3: 'நாடி ஜோதிடம்', c4: 'மருத்துவ ஜோதிடம்', c5: 'கைரேகை',
+      c6: 'வாஸ்து சாஸ்திரம்', c7: 'எண் கணிதம்', c8: 'பிரசன்ன ஜோதிடம்', c9: 'வேத ஞானம்', c10: 'யந்திர ஆய்வுகள்',
+      nadiHeading: 'நாடி ஜோதிட அமைப்புகள்',
+      n1: 'பிருகு நந்தி நாடி', n2: 'சப்த ரிஷி நாடி', n3: 'சந்திர நாடி',
+      calcHeading: 'பாரம்பரிய கணிப்பு & ஜாதக தயாரிப்பு',
+      calc1: 'வாக்கிய பஞ்சாங்க முறை',
+      calc2: 'திருகணித பஞ்சாங்க முறை',
+      calc3: 'ஹோர்மணி முறை',
+      calc4: 'ஜாதக தயாரிப்பு மற்றும் விளக்கம்',
+      calc5: 'பாவ தோஷ சம்யம் மூலம் திருமணப் பொருத்தம்',
+      calc6: 'நட்சத்திர அடிப்படையிலான திருமணப் பொருத்த முறைகள்',
+      footerStrong: 'ஓம் ஸ்ரீ சக்திதரன் ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      footer: 'திருமணத் தகவல் மையம்® | சிவகாசி, விருதுநகர் மாவட்டம், தமிழ்நாடு, இந்தியா'
+    },
+
+    hi: {
+      brandSub: 'ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      home: 'होम', about: 'हमारे बारे में', services: 'सेवाएं', horoscope: 'राशिफल', blog: 'ब्लॉग', gallery: 'गैलरी', contact: 'संपर्क',
+      eyebrow: 'पारंपरिक ज्योतिष',
+      h1: 'राशिफल एवं विशेषज्ञताएं',
+      subtitle: 'नाड़ी ज्योतिष, केपी पद्धति और पारंपरिक गणना',
+      specHeading: 'ज्योतिष की विशेषताएँ',
+      specIntro: 'हमारे संस्थापक पारंपरिक और विशेष ज्योतिष प्रणालियों की विस्तृत श्रृंखला पर कार्य करते हैं:',
+      c1: 'पारंपरिक वैदिक ज्योतिष', c2: 'केपी प्रणाली ज्योतिष', c3: 'नाड़ी ज्योतिष', c4: 'चिकित्सा ज्योतिष', c5: 'हस्तरेखा',
+      c6: 'वास्तु शास्त्र', c7: 'अंकशास्त्र', c8: 'प्रश्नम ज्योतिष', c9: 'वैदिक ज्ञान', c10: 'यंत्र अध्ययन',
+      nadiHeading: 'नाड़ी ज्योतिष प्रणालियां',
+      n1: 'पिरुगु नंदी नाड़ी', n2: 'सप्त ऋषि नाड़ी', n3: 'चंद्र नाड़ी',
+      calcHeading: 'पारंपरिक गणना एवं कुंडली निर्माण',
+      calc1: 'वाक्किय पंचांग पद्धति',
+      calc2: 'तिरुकणित पंचांग पद्धति',
+      calc3: 'होरमणि पद्धति',
+      calc4: 'कुंडली निर्माण और व्याख्या',
+      calc5: 'पाप-दोष साम्यम का उपयोग करके विवाह अनुकूलता',
+      calc6: 'नक्षत्र-आधारित विवाह अनुकूलता पद्धतियां',
+      footerStrong: 'ॐ श्री सक्थिधरन ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      footer: 'तिरुमना तगवल केंद्र® | शिवकाशी, विरुधुनगर जिला, तमिलनाडु, भारत'
+    }
+  };
+
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+  function setLanguage(lang) {
+    const t = translations[lang] || translations.en;
+    document.documentElement.lang = lang; centerLanguage();
+    try {localStorage.setItem('siteLang', lang)} catch {}
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        
+          el.textContent = t[key];
+        
+      }
+    });
+
+    langBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed',btn.dataset.lang===lang); btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  let savedLang='en'; try {savedLang=localStorage.getItem('siteLang')||'en'} catch {}
+  setLanguage(savedLang);
+</script>
+
+</body>
+</html>

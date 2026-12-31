@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute | OM Sri Sakthidharan</title>
+
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fbf2e1;
+    background-image: url('about-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    color: #10213b;
+    padding-left: 12.1%;
+    position: relative;
+  }
+
+  /* Desktop sidebar Tamil/Hindi adjustments */
+  html[lang="ta"] .nav-item,
+  html[lang="hi"] .nav-item {
+    font-family: 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(10px, 0.9vw, 15px);
+    padding: 0 clamp(3px, 0.45vw, 8px);
+    gap: clamp(3px, 0.4vw, 7px);
+    letter-spacing: 0;
+    line-height: 1.25;
+    overflow: visible;
+  }
+
+  html[lang="ta"] .nav-item i.nav-icon,
+  html[lang="hi"] .nav-item i.nav-icon {
+    font-size: clamp(10px, 0.9vw, 15px);
+    width: clamp(11px, 1vw, 17px);
+  }
+
+  @media (max-width: 1200px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+    }
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+      padding-left: 0;
+    }
+  }
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  .lang-switcher {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(11, 26, 46, 0.9);
+    border: 1.5px solid rgba(202, 160, 75, 0.65);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #e4d6b8;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover { background: rgba(245, 223, 164, 0.14); color: #f6e7c4; }
+
+  .lang-btn.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    box-shadow: 0 2px 8px rgba(212,168,74,0.4);
+  }
+
+  /* ===== FIXED LEFT SIDEBAR ===== */
+  .sidebar-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12.1%;
+    height: 100vh;
+    background: transparent;
+    border-right: none;
+    z-index: 100;
+    overflow: visible;
+  }
+
+  .brand {
+    position: absolute;
+    top: 15.6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .brand-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(10px, 1.05vw, 16px);
+    font-weight: 700;
+    color: #f6e7c4;
+  }
+  .brand-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(8px, 0.82vw, 13px);
+    color: #e4cf9f;
+  }
+
+  .nav-item {
+    position: absolute;
+    left: 5.5%;
+    width: 89%;
+    height: 4.2%;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.7vw, 12px);
+    padding: 0 clamp(6px, 0.85vw, 14px);
+    border-radius: 999px;
+    font-size: clamp(9px, 0.95vw, 16px);
+    font-weight: 500;
+    color: #e4d6b8;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: visible;
+    transition: background 0.2s, color 0.2s;
+    line-height: 1.2;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.14);
+    color: #f6e7c4;
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(9px, 1vw, 16px);
+    width: clamp(12px, 1.2vw, 20px);
+    text-align: center;
+    color: #e8d4a2;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(212,168,74,0.4);
+  }
+  .nav-item.active i.nav-icon { color: #071427; }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(6px, 0.64vw, 11px);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  .nav-home      { top: 28%; }
+  .nav-about     { top: 34%; }
+  .nav-services  { top: 40%; }
+  .nav-horoscope { top: 46%; }
+  .nav-blog      { top: 52%; }
+  .nav-gallery   { top: 58%; }
+  .nav-contact   { top: 64%; }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 130;
+    padding: 0;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-hero {
+    text-align: center;
+    margin-bottom: 42px;
+  }
+
+  .page-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    color: #7a5615;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .page-h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3.4vw, 42px);
+    font-weight: 700;
+    color: #0c1c36;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .page-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.25vw, 18px);
+    color: #23344f;
+    margin-bottom: 20px;
+  }
+
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+  .lotus-divider .line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b78d3b);
+  }
+  .lotus-divider .line.right {
+    background: linear-gradient(90deg, #b78d3b, transparent);
+  }
+  .lotus-divider svg { width: 26px; height: 17px; flex-shrink: 0; }
+
+  .section-grid { display: grid; gap: 26px; }
+
+  .card {
+    background: rgba(251, 242, 225, 0.92);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-dark {
+    background: rgba(251, 242, 225, 0.88);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-heading {
+    font-family: 'Lora', serif;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    color: #0c1c36;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-heading i { color: #b78d3b; font-size: 1.1em; }
+
+  .card-dark .card-heading { color: #0c1c36; }
+  .card-dark .card-heading i { color: #b78d3b; }
+
+  .card p {
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.02vw, 16px);
+    line-height: 1.68;
+    color: #23344f;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .card-dark p { color: #23344f; }
+
+  .styled-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .styled-list li {
+    position: relative;
+    padding-left: 24px;
+    font-size: clamp(13.5px, 1vw, 15.5px);
+    line-height: 1.55;
+    color: #23344f;
+  }
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #b78d3b;
+    font-size: 0.9em;
+  }
+
+  .card-dark .styled-list li { color: #23344f; }
+  .card-dark .styled-list li::before { color: #b78d3b; }
+
+  /* ===== CHIPS ===== */
+  .chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(183, 141, 59, 0.14);
+    border: 1px solid rgba(183, 141, 59, 0.38);
+    font-size: clamp(12px, 0.92vw, 14px);
+    font-weight: 600;
+    color: #10213b;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 108, 43, 0.35);
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    color: #4f3a10;
+    line-height: 1.7;
+  }
+  .footer strong {
+    color: #0c1c36;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    body { padding-left: 0; }
+
+    .hamburger-btn {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    .lang-switcher { top: 12px; right: 12px; padding: 3px; }
+    .lang-btn { font-size: 11px; padding: 5px 10px; }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1px solid rgba(202, 160, 75, 0.35);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.55);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 120;
+      overflow-y: auto;
+    }
+
+    .sidebar-ui.open { transform: translateX(0); }
+
+    .brand {
+      position: static;
+      text-align: left;
+      margin-bottom: 14px;
+      padding: 0 10px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+
+    .nav-item {
+      position: relative;
+      left: auto;
+      top: auto !important;
+      width: 100%;
+      height: 48px;
+      font-size: 16px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item i.nav-icon { font-size: 16px; width: 22px; }
+    .nav-arrow { font-size: 11px; }
+
+    /* Larger Tamil/Hindi in drawer */
+    html[lang="ta"] .nav-item,
+    html[lang="hi"] .nav-item {
+      font-family: 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      padding: 0 14px;
+      gap: 12px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    html[lang="ta"] .nav-item i.nav-icon,
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 18px;
+      width: 24px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card, .card-dark { padding: 24px 22px; }
+  }
+
+  @media (max-width: 768px) {
+    .hamburger-btn {
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .page-container { padding: 56px 14px 64px; }
+    .page-h1 { font-size: clamp(20px, 5vw, 28px); }
+    .page-subtitle { font-size: clamp(12px, 3vw, 15px); }
+  }
+
+  @media (max-width: 540px) {
+    .page-container { padding: 52px 12px 64px; }
+    .card, .card-dark { padding: 18px 16px; border-radius: 14px; }
+    .nav-arrow { display: none; }
+    .lang-btn { font-size: 10px; padding: 4px 8px; }
+
+    html[lang="ta"] .nav-item,
+    html[lang="hi"] .nav-item {
+      font-size: 17px;
+    }
+    html[lang="ta"] .nav-item i.nav-icon,
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 17px;
+      width: 22px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="responsive.css?v=3"><link rel="icon" href="logo.webp"></head>
+<body>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+  <button class="lang-btn active" data-lang="en" type="button">English</button>
+  <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+  <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+
+<button class="hamburger-btn" id="hamburgerBtn" type="button" aria-controls="sidebarNav" aria-label="Open navigation" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<aside class="sidebar-ui" id="sidebarNav">
+  <div class="brand">
+    <div class="brand-title">OM SRI SAKTHIDHARAN</div>
+    <div class="brand-sub" data-i18n="brandSub">Astro Research &amp; Training Center</div>
+  </div>
+
+  <a href="index.html" class="nav-item nav-home"><i class="fa-solid fa-house nav-icon"></i><span data-i18n="home">Home</span></a>
+  <a href="about.html" class="nav-item nav-about"><i class="fa-regular fa-user nav-icon"></i><span data-i18n="about">About Us</span></a>
+  <a href="services.html" class="nav-item nav-services"><i class="fa-solid fa-star-of-david nav-icon"></i><span data-i18n="services">Services</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a>
+  <a href="horoscope.html" class="nav-item nav-horoscope"><i class="fa-solid fa-dharmachakra nav-icon"></i><span data-i18n="horoscope">Horoscope</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a>
+  <a href="blog.html" class="nav-item nav-blog"><i class="fa-solid fa-award nav-icon"></i><span data-i18n="blog">Blog</span></a>
+  <a href="gallery.html" class="nav-item nav-gallery"><i class="fa-solid fa-images nav-icon"></i><span data-i18n="gallery">Gallery</span></a>
+  <a href="institute.html" class="nav-item active"><i class="nav-icon fa-solid fa-book-open"></i><span data-word="institute"></span></a>
+  <a href="contact.html" class="nav-item nav-contact"><i class="fa-solid fa-phone nav-icon"></i><span data-i18n="contact">Contact</span></a>
+</aside>
+
+<main class="page-container">
+
+  <section class="page-hero"><div class="page-eyebrow" data-word="institute"></div><h1 class="page-h1" data-word="apply"></h1><p data-word="instructions"></p><a hidden class="go" id="officialForm" data-word="formPdf"></a></section>
+<section class="card"><form id="application">
+<label><span data-word="nameLabel"></span><input required autocomplete="name" maxlength="90" pattern=".*\S.*" name="fullName" data-key="nameLabel"></label>
+<label><span data-word="phoneLabel"></span><input type="tel" autocomplete="tel" required name="mobile" maxlength="22" pattern="[0-9+ ]+" data-key="phoneLabel"></label>
+<label><span data-word="emailLabel"></span><input type="email" autocomplete="email" maxlength="120" required name="email" data-key="emailLabel"></label>
+<label><span data-word="interest"></span><select name="subject" required data-key="interest"><option value="" data-word="selectOne"></option><option value="vedic" data-word="vedic"></option><option value="kp" data-word="kp"></option><option value="nadi" data-word="nadi"></option><option value="vastu" data-word="vastu"></option><option value="palm" data-word="palm"></option><option value="pras" data-word="pras"></option></select></label>
+<label class="wide"><span data-word="notes"></span><textarea rows="3" name="notes" maxlength="400" data-key="notes"></textarea></label>
+<p class="wide" data-word="info"></p><button class="go" data-word="review" type="submit"></button></form>
+<section hidden id="review"><label><span data-word="review"></span><textarea readonly rows="8"></textarea></label><a class="go" id="sendDraft" target="_blank" rel="noopener noreferrer" data-word="send"></a><p><span data-word="fallback"></span> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=s.m.velmurugen%40gmail.com" target="_blank" rel="noopener noreferrer">s.m.velmurugen@gmail.com</a></p></section></section><section class="reach"><div><h2><span data-word="reach"></span></h2><address>Karthick Pavanam 1/6, North Street<br>M. Duraisamypuram, Mamsapuram Post<br>Sivakasi – 626124, Virudhunagar Dist<br>Tamil Nadu, India</address><a href="https://maps.app.goo.gl/WeCcZ25wV4aqvmXH6?g_st=aw"><span data-word="mapLink"></span> ↗</a></div><div class="channels"><a href="tel:+918110890738">+91 81108 90738</a> <a href="tel:+919790566315">+91 97905 66315</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=s.m.velmurugen%40gmail.com" target="_blank" rel="noopener noreferrer">s.m.velmurugen@gmail.com</a><a class="whats" href="https://wa.me/message/PJGYUUO4VIC4M1">WhatsApp ↗</a><a href="https://www.youtube.com/@DrVelsAstroResearcher">YouTube ↗</a></div></section><footer class="footer">
+    <strong data-i18n="footerStrong">OM SRI SAKTHIDHARAN ASTRO RESEARCH &amp; TRAINING CENTER</strong><br>
+    <span data-i18n="footer">Thirumana Thagaval Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India</span>
+  </footer>
+
+</main>
+
+<script src="center.js?v=3"></script>
+<script>
+  const translations = {
+    en: {
+      brandSub: 'Astro Research & Training Center',
+      home: 'Home', about: 'About Us', services: 'Services', horoscope: 'Horoscope', blog: 'Blog', gallery: 'Gallery', contact: 'Contact',
+      eyebrow: 'Awards, Honours & World Records',
+      h1: 'Achievements & Recognition',
+      subtitle: 'Professional Titles, Honorary Doctorates, National & International Awards',
+      titlesHeading: 'Professional Astrology Titles & Honours',
+      titlesIntro: 'Recognised titles and honours received in traditional and specialised astrology:',
+      t1: 'Basics of Astrology Science',
+      t2: 'Jodhida Rathna',
+      t3: 'Jodhida Kalanithi',
+      t4: 'Jodhida Vasaspathi',
+      t5: 'Jothisha Acharya',
+      t6: 'Jodhida Bramma',
+      t7: 'Jothisha Arasu',
+      t8: 'Jodhida Samrat',
+      t9: 'Jothisha Sukra',
+      t10: 'Jyothish Poorna',
+      t11: 'Vastu Samrat',
+      t12: 'Prasanna Paripurana',
+      t13: 'Numerology Specialist',
+      t14: 'Mahaan Samilitha Karthaa',
+      t15: 'Jothisha Poornima',
+      honHeading: 'Honorary Doctorates & Professional Awards',
+      h1a: 'International Honorary Doctorate – Research University for Socio-Economic Development® (October 2024)',
+      h2a: 'Honorary Doctorate – Dr. MP University, India (May 2025)',
+      h3a: 'Prestigious Doctors Award – India',
+      h4a: 'Best Astro Teacher Award',
+      h5a: 'Mahan Samilitha Kartha Award',
+      h6a: 'Lifetime Achievers Award',
+      h7a: 'Certified Medical Astrological Proficiency (CAP) – 15 March 2024',
+      natHeading: 'National Awards & International Recognition',
+      n1a: 'Nation First Youth Award 2026 – 12 January 2026',
+      n2a: 'Padma Shree Global Excellence Award 2026 – 20 January 2026',
+      n3a: 'Samvidhaan Gaurav Sammaan Award – 26 January 2026',
+      n4a: 'Governor Supreme Legacy Honor – 14 February 2026',
+      n5a: 'Presidential Order of Merit Certificate – 23 March 2026',
+      n6a: 'Prestigious Doctors Award – 27 March 2026',
+      n7a: 'Mahan Samilitakartha Award – National Astrologers Welfare Federation, April 2026',
+      n8a: 'Supreme World Record Award – Echohug LLC, USA – 10 May 2026',
+      recHeading: 'World Records',
+      r1: 'Book of World Records, USA – December 2024',
+      r2: 'Nobel Book of World Records – February 2025',
+      r3: 'Supreme World Record – Echohug LLC, USA – May 2026',
+      footerStrong: 'OM SRI SAKTHIDHARAN ASTRO RESEARCH & TRAINING CENTER',
+      footer: 'Thirumana Thagaval Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India'
+    },
+
+    ta: {
+      brandSub: 'ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      home: 'முகப்பு', about: 'எங்களைப் பற்றி', services: 'சேவைகள்', horoscope: 'ஜாதகம்', blog: 'வலைப்பதிவு', gallery: 'படத்தொகுப்பு', contact: 'தொடர்பு',
+      eyebrow: 'விருதுகள், பெருமைகள் & உலக சாதனைகள்',
+      h1: 'சாதனைகள் & அங்கீகாரம்',
+      subtitle: 'தொழில்முறை பட்டங்கள், கௌரவ டாக்டரேட்டுகள், தேசிய & சர்வதேச விருதுகள்',
+      titlesHeading: 'தொழில்முறை ஜோதிட பட்டங்கள் & பெருமைகள்',
+      titlesIntro: 'பாரம்பரிய மற்றும் சிறப்பு ஜோதிடத்தில் பெற்ற அங்கீகரிக்கப்பட்ட பட்டங்கள் மற்றும் பெருமைகள்:',
+      t1: 'ஜோதிட அறிவியல் அடிப்படைகள்',
+      t2: 'ஜோதிட ரத்னா',
+      t3: 'ஜோதிட கலாநிதி',
+      t4: 'ஜோதிட வாசஸ்பதி',
+      t5: 'ஜோதிட ஆச்சார்யா',
+      t6: 'ஜோதிட பிரம்மா',
+      t7: 'ஜோதிட அரசு',
+      t8: 'ஜோதிட சம்ராட்',
+      t9: 'ஜோதிட சுக்ரா',
+      t10: 'ஜோதிஷ் பூர்ணா',
+      t11: 'வாஸ்து சம்ராட்',
+      t12: 'பிரசன்ன பரிபூரணா',
+      t13: 'எண் கணித நிபுணர்',
+      t14: 'மகான் சமிலித கர்த்தா',
+      t15: 'ஜோதிட பூர்ணிமா',
+      honHeading: 'கௌரவ டாக்டரேட்டுகள் & தொழில்முறை விருதுகள்',
+      h1a: 'சர்வதேச கௌரவ டாக்டரேட் – சமூக-பொருளாதார மேம்பாட்டுக்கான ஆராய்ச்சி பல்கலைக்கழகம்® (அக்டோபர் 2024)',
+      h2a: 'கௌரவ டாக்டரேட் – டாக்டர் எம்.பி. பல்கலைக்கழகம், இந்தியா (மே 2025)',
+      h3a: 'மதிப்புமிக்க மருத்துவர்கள் விருது – இந்தியா',
+      h4a: 'சிறந்த ஜோதிட ஆசிரியர் விருது',
+      h5a: 'மகான் சமிலித கர்த்தா விருது',
+      h6a: 'வாழ்நாள் சாதனையாளர் விருது',
+      h7a: 'சான்றளிக்கப்பட்ட மருத்துவ ஜோதிட திறன் (CAP) – 15 மார்ச் 2024',
+      natHeading: 'தேசிய விருதுகள் & சர்வதேச அங்கீகாரம்',
+      n1a: 'நேஷன் ஃபர்ஸ்ட் யூத் விருது 2026 – 12 ஜனவரி 2026',
+      n2a: 'பத்மஸ்ரீ குளோபல் எக்ஸலன்ஸ் விருது 2026 – 20 ஜனவரி 2026',
+      n3a: 'சம்விதான் கௌரவ சம்மான் விருது – 26 ஜனவரி 2026',
+      n4a: 'கவர்னர் சுப்ரீம் லெகசி ஆனர் – 14 பிப்ரவரி 2026',
+      n5a: 'ஜனாதிபதி ஆர்டர் ஆஃப் மெரிட் சான்றிதழ் – 23 மார்ச் 2026',
+      n6a: 'மதிப்புமிக்க மருத்துவர்கள் விருது – 27 மார்ச் 2026',
+      n7a: 'மகான் சமிலிதகர்த்தா விருது – தேசிய ஜோதிடர் நலன்புரி கூட்டமைப்பு, ஏப்ரல் 2026',
+      n8a: 'சுப்ரீம் உலக சாதனை விருது – எக்கோஹக் LLC, அமெரிக்கா – 10 மே 2026',
+      recHeading: 'உலக சாதனைகள்',
+      r1: 'புக் ஆஃப் வேர்ல்ட் ரெக்கார்ட்ஸ், அமெரிக்கா – டிசம்பர் 2024',
+      r2: 'நோபல் புக் ஆஃப் வேர்ல்ட் ரெக்கார்ட்ஸ் – பிப்ரவரி 2025',
+      r3: 'சுப்ரீம் உலக சாதனை – எக்கோஹக் LLC, அமெரிக்கா – மே 2026',
+      footerStrong: 'ஓம் ஸ்ரீ சக்திதரன் ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      footer: 'திருமணத் தகவல் மையம்® | சிவகாசி, விருதுநகர் மாவட்டம், தமிழ்நாடு, இந்தியா'
+    },
+
+    hi: {
+      brandSub: 'ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      home: 'होम', about: 'हमारे बारे में', services: 'सेवाएं', horoscope: 'राशिफल', blog: 'ब्लॉग', gallery: 'गैलरी', contact: 'संपर्क',
+      eyebrow: 'पुरस्कार, सम्मान एवं विश्व रिकॉर्ड',
+      h1: 'उपलब्धियां एवं मान्यता',
+      subtitle: 'पेशेवर उपाधियां, मानद डॉक्टरेट, राष्ट्रीय एवं अंतर्राष्ट्रीय पुरस्कार',
+      titlesHeading: 'पेशेवर ज्योतिष उपाधियां एवं सम्मान',
+      titlesIntro: 'पारंपरिक और विशेष ज्योतिष में प्राप्त मान्यता प्राप्त उपाधियां और सम्मान:',
+      t1: 'ज्योतिष विज्ञान की मूल बातें',
+      t2: 'जोधिडा रत्न',
+      t3: 'जोधिडा कलानिधि',
+      t4: 'जोधिडा वासस्पति',
+      t5: 'जोतिषा आचार्य',
+      t6: 'जोधिडा ब्रह्मा',
+      t7: 'जोतिषा अरसु',
+      t8: 'जोधिडा सम्राट',
+      t9: 'जोतिषा शुक्र',
+      t10: 'ज्योतिष पूर्णा',
+      t11: 'वास्तु सम्राट',
+      t12: 'प्रसन्न परिपूरणा',
+      t13: 'अंकशास्त्र विशेषज्ञ',
+      t14: 'महान समिलिथा कर्ता',
+      t15: 'जोतिषा पूर्णिमा',
+      honHeading: 'मानद डॉक्टरेट एवं पेशेवर पुरस्कार',
+      h1a: 'अंतर्राष्ट्रीय मानद डॉक्टरेट – सामाजिक-आर्थिक विकास अनुसंधान विश्वविद्यालय® (अक्टूबर 2024)',
+      h2a: 'मानद डॉक्टरेट – डॉ. एमपी विश्वविद्यालय, भारत (मई 2025)',
+      h3a: 'प्रतिष्ठित डॉक्टर्स अवार्ड – भारत',
+      h4a: 'सर्वश्रेष्ठ ज्योतिष शिक्षक पुरस्कार',
+      h5a: 'महान समिलिथा कर्ता पुरस्कार',
+      h6a: 'लाइफटाइम अचीवर्स अवार्ड',
+      h7a: 'प्रमाणित चिकित्सा ज्योतिष दक्षता (CAP) – 15 मार्च 2024',
+      natHeading: 'राष्ट्रीय पुरस्कार एवं अंतर्राष्ट्रीय मान्यता',
+      n1a: 'नेशन फर्स्ट यूथ अवार्ड 2026 – 12 जनवरी 2026',
+      n2a: 'पद्म श्री ग्लोबल एक्सीलेंस अवार्ड 2026 – 20 जनवरी 2026',
+      n3a: 'संविधान गौरव सम्मान पुरस्कार – 26 जनवरी 2026',
+      n4a: 'गवर्नर सुप्रीम लिगेसी ऑनर – 14 फरवरी 2026',
+      n5a: 'राष्ट्रपति ऑर्डर ऑफ मेरिट प्रमाणपत्र – 23 मार्च 2026',
+      n6a: 'प्रतिष्ठित डॉक्टर्स अवार्ड – 27 मार्च 2026',
+      n7a: 'महान समिलितकर्ता पुरस्कार – राष्ट्रीय ज्योतिषी कल्याण महासंघ, अप्रैल 2026',
+      n8a: 'सुप्रीम वर्ल्ड रिकॉर्ड अवार्ड – इकोहग LLC, अमेरिका – 10 मई 2026',
+      recHeading: 'विश्व रिकॉर्ड',
+      r1: 'बुक ऑफ वर्ल्ड रिकॉर्ड्स, अमेरिका – दिसंबर 2024',
+      r2: 'नोबेल बुक ऑफ वर्ल्ड रिकॉर्ड्स – फरवरी 2025',
+      r3: 'सुप्रीम वर्ल्ड रिकॉर्ड – इकोहग LLC, अमेरिका – मई 2026',
+      footerStrong: 'ॐ श्री सक्थिधरन ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      footer: 'तिरुमना तगवल केंद्र® | शिवकाशी, विरुधुनगर जिला, तमिलनाडु, भारत'
+    }
+  };
+
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+  function setLanguage(lang) {
+    const t = translations[lang] || translations.en;
+    document.documentElement.lang = lang; centerLanguage();
+    try {localStorage.setItem('siteLang', lang)} catch {}
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        el.textContent = t[key];
+      }
+    });
+
+    langBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed',btn.dataset.lang===lang); btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  let savedLang='en'; try {savedLang=localStorage.getItem('siteLang')||'en'} catch {}
+  setLanguage(savedLang);
+</script>
+
+</body>
+</html>

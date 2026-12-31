@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | OM Sri Sakthidharan Astro Research & Training Center</title>
+
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fbf2e1;
+    background-image: url('about-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    color: #10213b;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  .lang-switcher {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(11, 26, 46, 0.92);
+    border: 1.5px solid rgba(202, 160, 75, 0.7);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #e4d6b8;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover { background: rgba(245, 223, 164, 0.14); color: #f6e7c4; }
+
+  .lang-btn.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    box-shadow: 0 2px 8px rgba(212,168,74,0.4);
+  }
+
+  /* ===== FIXED LEFT SIDEBAR RAIL (DESKTOP > 1200px) ===== */
+  .sidebar-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 15.5%;
+    height: 100vh;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(6px, 1.2vh, 16px);
+    padding: 0 clamp(8px, 0.9vw, 16px);
+    background: linear-gradient(180deg, #061326 0%, #0a1f3d 50%, #061326 100%);
+    border-right: 2px solid rgba(202, 160, 75, 0.75);
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.55), inset -1px 0 0 rgba(245, 223, 164, 0.18);
+    overflow: hidden;
+  }
+
+  .sidebar-ui::before,
+  .sidebar-ui::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(223, 188, 108, 0.85), transparent);
+    pointer-events: none;
+  }
+  .sidebar-ui::before { top: 8%; }
+  .sidebar-ui::after  { bottom: 8%; }
+
+  .brand {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: clamp(10px, 2vh, 22px);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(202, 160, 75, 0.35);
+  }
+  .brand-title {
+    font-family: 'Cinzel', 'Lora', serif;
+    font-size: clamp(10px, 0.95vw, 15px);
+    font-weight: 700;
+    color: #f6e7c4;
+    letter-spacing: 0.5px;
+  }
+  .brand-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(8px, 0.72vw, 11.5px);
+    color: #e4cf9f;
+    margin-top: 3px;
+  }
+
+  .nav-item {
+    position: relative;
+    width: 100%;
+    min-height: clamp(34px, 4.8vh, 48px);
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 0.55vw, 10px);
+    padding: 0 clamp(7px, 0.75vw, 12px);
+    border-radius: 999px;
+    font-size: clamp(10px, 0.92vw, 15px);
+    font-weight: 600;
+    color: #f4e9d0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    line-height: 1.2;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.22);
+    color: #ffffff;
+    transform: translateX(2px);
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(10px, 0.95vw, 15px);
+    width: clamp(13px, 1.15vw, 18px);
+    text-align: center;
+    color: #f0d998;
+    flex-shrink: 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    text-shadow: none;
+    box-shadow: 0 3px 12px rgba(212,168,74,0.55);
+  }
+  .nav-item.active i.nav-icon { color: #071427; text-shadow: none; }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(7px, 0.65vw, 10px);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  /* Tamil on desktop sidebar */
+  html[lang="ta"] .nav-item {
+    font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(10px, 0.88vw, 14.5px);
+    padding: 0 clamp(5px, 0.55vw, 9px);
+    gap: clamp(4px, 0.45vw, 7px);
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+  }
+
+  html[lang="ta"] .nav-item i.nav-icon {
+    font-size: clamp(10px, 0.88vw, 14px);
+    width: clamp(13px, 1.05vw, 17px);
+  }
+
+  /* Hindi on desktop sidebar */
+  html[lang="hi"] .nav-item {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(11px, 0.98vw, 16px);
+    padding: 0 clamp(5px, 0.55vw, 9px);
+    gap: clamp(4px, 0.45vw, 7px);
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+  }
+
+  html[lang="hi"] .nav-item i.nav-icon {
+    font-size: clamp(11px, 0.98vw, 16px);
+    width: clamp(13px, 1.1vw, 18px);
+  }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 130;
+    padding: 0;
+  }
+
+  /* Backdrop overlay for mobile drawer */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 12, 24, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 110;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .drawer-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    padding-left: calc(15.5% + 24px);
+    max-width: none;
+  }
+  .page-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .about-hero { text-align: center; margin-bottom: 42px; }
+
+  .about-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    color: #7a5615;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .about-h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3.4vw, 42px);
+    font-weight: 700;
+    color: #0c1c36;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .about-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.25vw, 18px);
+    color: #23344f;
+    margin-bottom: 20px;
+  }
+
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+  .lotus-divider .line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b78d3b);
+  }
+  .lotus-divider .line.right {
+    background: linear-gradient(90deg, #b78d3b, transparent);
+  }
+  .lotus-divider svg { width: 26px; height: 17px; flex-shrink: 0; }
+
+  .institution-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(141, 108, 43, 0.55);
+    background: rgba(251, 242, 225, 0.85);
+    font-size: clamp(11px, 0.88vw, 13px);
+    color: #4f3a10;
+    letter-spacing: 0.4px;
+  }
+
+  .section-grid { display: grid; gap: 26px; }
+
+  .card, .card-dark {
+    background: rgba(251, 242, 225, 0.92);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-heading {
+    font-family: 'Lora', serif;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    color: #0c1c36;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-heading i { color: #b78d3b; font-size: 1.1em; }
+
+  .card p {
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.02vw, 16px);
+    line-height: 1.68;
+    color: #23344f;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  .founder-profile { display: flex; align-items: flex-start; gap: 26px; }
+
+  .founder-photo {
+    flex-shrink: 0;
+    width: 165px;
+    height: 200px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #b78d3b;
+    background: rgba(183, 141, 59, 0.14);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .founder-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .founder-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #7a5615;
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px;
+  }
+  .founder-photo-placeholder i { font-size: 1.8rem; color: #b78d3b; }
+
+  .founder-bio { flex: 1; min-width: 0; }
+
+  .founder-badge { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .founder-badge span {
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(183, 141, 59, 0.18);
+    color: #6f5119;
+    border: 1px solid rgba(183, 141, 59, 0.4);
+  }
+
+  .styled-list { list-style: none; display: grid; gap: 9px; margin-top: 8px; }
+  .styled-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(13.5px, 1vw, 15.5px);
+    line-height: 1.55;
+    color: #23344f;
+  }
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #b78d3b;
+    font-size: 0.88em;
+  }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 108, 43, 0.35);
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    color: #4f3a10;
+    line-height: 1.7;
+  }
+  .footer strong { color: #0c1c36; font-family: 'Cinzel', serif; letter-spacing: 0.5px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    body { background-position: center top; }
+
+    .page-container {
+      padding: 56px 20px 70px;
+    }
+
+    .hamburger-btn {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    .drawer-backdrop {
+      display: block;
+    }
+
+    .lang-switcher { top: 12px; right: 12px; padding: 3px; }
+    .lang-btn { font-size: 11px; padding: 5px 10px; }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 340px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1.5px solid rgba(202, 160, 75, 0.7);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.7);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 120;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-ui::before,
+    .sidebar-ui::after { display: none; }
+
+    .sidebar-ui.open { transform: translateX(0); }
+
+    .brand {
+      position: static;
+      text-align: left;
+      margin-bottom: 14px;
+      padding: 0 10px 12px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+
+    .nav-item {
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+    .nav-item i.nav-icon { font-size: 16px; width: 22px; }
+    .nav-arrow { font-size: 11px; }
+
+    /* Tamil in drawer */
+    html[lang="ta"] .nav-item {
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      padding: 0 14px;
+      gap: 12px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    html[lang="ta"] .nav-item i.nav-icon {
+      font-size: 17px;
+      width: 24px;
+    }
+
+    /* Hindi in drawer */
+    html[lang="hi"] .nav-item {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      padding: 0 14px;
+      gap: 12px;
+      letter-spacing: 0;
+      line-height: 1.4;
+    }
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 19px;
+      width: 26px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card, .card-dark { padding: 24px 22px; }
+  }
+
+  @media (max-width: 768px) {
+    .hamburger-btn { top: 14px; left: 14px; width: 38px; height: 38px; font-size: 17px; }
+    .page-container { padding: 56px 14px 64px; }
+    .about-hero { margin-bottom: 28px; }
+    .about-h1 { font-size: clamp(20px, 5vw, 28px); }
+    .about-subtitle { font-size: clamp(12px, 3vw, 15px); }
+    .founder-profile { flex-direction: column; align-items: center; }
+    .founder-photo { width: 150px; height: 180px; }
+  }
+
+  @media (max-width: 540px) {
+    .page-container { padding: 52px 12px 64px; }
+    .card, .card-dark { padding: 18px 16px; border-radius: 14px; }
+    .nav-arrow { display: none; }
+    .lang-btn { font-size: 10px; padding: 4px 8px; }
+
+    html[lang="ta"] .nav-item { font-size: 16px; }
+    html[lang="ta"] .nav-item i.nav-icon { font-size: 16px; width: 22px; }
+
+    html[lang="hi"] .nav-item { font-size: 18px; min-height: 46px; }
+    html[lang="hi"] .nav-item i.nav-icon { font-size: 18px; width: 24px; }
+  }
+</style>
+<link rel="stylesheet" href="responsive.css?v=3"><link rel="icon" href="logo.webp"></head>
+<body>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+  <button class="lang-btn active" data-lang="en" type="button">English</button>
+  <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+  <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
+</div>
+
+<button class="hamburger-btn" id="hamburgerBtn" type="button" aria-controls="sidebarNav" aria-label="Open navigation" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<aside class="sidebar-ui" id="sidebarNav">
+  <div class="brand">
+    <div class="brand-title">OM SRI SAKTHIDHARAN</div>
+    <div class="brand-sub" data-i18n="brandSub">Astro Research &amp; Training Center</div>
+  </div>
+
+  <a href="index.html" class="nav-item nav-home"><i class="fa-solid fa-house nav-icon"></i><span data-i18n="home">Home</span></a>
+  <a href="about.html" class="nav-item nav-about active"><i class="fa-regular fa-user nav-icon"></i><span data-i18n="about">About Us</span></a>
+  <a href="services.html" class="nav-item nav-services"><i class="fa-solid fa-star-of-david nav-icon"></i><span data-i18n="services">Services</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a>
+  <a href="horoscope.html" class="nav-item nav-horoscope"><i class="fa-solid fa-dharmachakra nav-icon"></i><span data-i18n="horoscope">Horoscope</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a>
+  <a href="blog.html" class="nav-item nav-blog"><i class="fa-solid fa-award nav-icon"></i><span data-i18n="blog">Blog</span></a>
+  <a href="gallery.html" class="nav-item nav-gallery"><i class="fa-solid fa-images nav-icon"></i><span data-i18n="gallery">Gallery</span></a>
+  <a href="institute.html" class="nav-item"><i class="nav-icon fa-solid fa-book-open"></i><span data-word="institute"></span></a>
+  <a href="contact.html" class="nav-item nav-contact"><i class="fa-solid fa-phone nav-icon"></i><span data-i18n="contact">Contact</span></a>
+</aside>
+
+<main class="page-container">
+  <div class="page-inner">
+
+    <section class="about-hero">
+      <div class="about-eyebrow" data-i18n="eyebrow">About Our Institution &amp; Founder</div>
+      <h1 class="about-h1" data-i18n="h1">OM Sri Sakthidharan<br>Astro Research &amp; Training Center</h1>
+      <p class="about-subtitle" data-i18n="subtitle">Thirumana Thagaval Center® — Preserving Traditional Astrology, Advancing Vedic Knowledge</p>
+
+      <div class="lotus-divider">
+        <div class="line"></div>
+        <svg viewBox="0 0 24 16" fill="#caa04b">
+          <path d="M12 1 C14 6 17 8 12 13 C7 8 10 6 12 1 Z"/>
+          <path d="M12 13 C9 8 4 9 2 13 C6 14 9 14 12 13 Z" opacity="0.8"/>
+          <path d="M12 13 C15 8 20 9 22 13 C18 14 15 14 12 13 Z" opacity="0.8"/>
+        </svg>
+        <div class="line right"></div>
+      </div>
+
+      <div class="institution-badge" data-i18n="badge">Registered Trademark | Sivakasi, Virudhunagar District, Tamil Nadu, India</div>
+    </section>
+
+    <div class="section-grid">
+      <section class="card">
+        <h2 class="card-heading"><i class="fa-solid fa-user-tie"></i> <span data-i18n="founderHeading">About the Founder – Saravanan</span></h2>
+        <div class="founder-profile">
+          <div class="portraits"><figure><img src="founder.png" alt="Saravanan"><figcaption data-word="founderName"></figcaption></figure><figure><img src="father.webp" alt="Saravanan’s father"><figcaption data-word="father"></figcaption></figure></div><div class="founder-bio">
+            <div class="founder-badge">
+              <span data-i18n="b1">Third Generation Astrologer</span>
+              <span data-i18n="b2">Master of Vedic Astrology</span>
+              <span data-i18n="b3">Astrology Researcher &amp; Consultant</span>
+              <span data-i18n="b4">6 Years Experience (2019–2025)</span>
+            </div>
+            <p data-i18n="p1">Saravanan is a third-generation astrologer from Sivakasi, Tamil Nadu, carrying forward a distinguished family tradition. His father was a well-known astrologer in the Sivakasi region, and his grandfather was also an astrologer.</p>
+            <p data-i18n="p2">With approximately six years of astrological experience (2019–2025), he combines traditional family wisdom with formal academic education and specialised training in KP System, Nadi Astrology, Medical Astrology, Vastu, Palmistry, Numerology, and Prasannam.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h2 class="card-heading"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="acadHeading">Academic Qualifications</span></h2>
+          <ul class="styled-list">
+            <li data-i18n="a1">Diploma in Electrical &amp; Electronics Engineering – 2006</li>
+            <li data-i18n="a2">Bachelor of Engineering in Electrical &amp; Electronics Engineering – 2014</li>
+            <li data-i18n="a3">Master of Vedic Astrology – Sanskrit Ancient Yoga University, Germany – July 2024</li>
+            <li data-i18n="a4">Registration No.: 2024/03/MAVA/0051</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="card-heading"><i class="fa-solid fa-book-open"></i> <span data-i18n="eduHeading">Astrology Education &amp; Training</span></h2>
+          <ul class="styled-list">
+            <li data-i18n="e1">Srihari Jodhida Vidyalayam, Theni (2019–2023)</li>
+            <li data-i18n="e2">Acharya Institute, Chennai</li>
+            <li data-i18n="e3">Gnana Gurugulam Jodhida Payirchi Nilayam, Tirupur</li>
+            <li data-i18n="e4">Heal World, Kolkata – Navagraha Astro Workshop, Palmistry &amp; Vedic Wisdom (2021)</li>
+            <li data-i18n="e5">Sahil Kothari Trading &amp; Consultancy – KP System &amp; Medical Astrology (2021)</li>
+            <li data-i18n="e6">The Divine Grace – Yantra Landing Course (2022)</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- PROFESSIONAL TITLES -->
+    <section class="card">
+      <h2 class="card-heading"><i class="fa-solid fa-medal"></i> <span data-i18n="titlesHeading">Professional Astrology Titles &amp; Honours</span></h2>
+      <p data-i18n="titlesIntro">Recognised titles and honours received in traditional and specialised astrology:</p>
+      <div class="chip-grid">
+        <span class="chip" data-i18n="t1">Basics of Astrology Science</span>
+        <span class="chip" data-i18n="t2">Jodhida Rathna</span>
+        <span class="chip" data-i18n="t3">Jodhida Kalanithi</span>
+        <span class="chip" data-i18n="t4">Jodhida Vasaspathi</span>
+        <span class="chip" data-i18n="t5">Jothisha Acharya</span>
+        <span class="chip" data-i18n="t6">Jodhida Bramma</span>
+        <span class="chip" data-i18n="t7">Jothisha Arasu</span>
+        <span class="chip" data-i18n="t8">Jodhida Samrat</span>
+        <span class="chip" data-i18n="t9">Jothisha Sukra</span>
+        <span class="chip" data-i18n="t10">Jyothish Poorna</span>
+        <span class="chip" data-i18n="t11">Vastu Samrat</span>
+        <span class="chip" data-i18n="t12">Prasanna Paripurana</span>
+        <span class="chip" data-i18n="t13">Numerology Specialist</span>
+        <span class="chip" data-i18n="t14">Mahaan Samilitha Karthaa</span>
+        <span class="chip" data-i18n="t15">Jothisha Poornima</span>
+      </div>
+    </section>
+
+    <!-- HONORARY DOCTORATES -->
+    <section class="card-dark">
+      <h2 class="card-heading"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="honHeading">Honorary Doctorates &amp; Professional Awards</span></h2>
+      <ul class="styled-list">
+        <li data-i18n="h1a">International Honorary Doctorate – Research University for Socio-Economic Development® (October 2024)</li>
+        <li data-i18n="h2a">Honorary Doctorate – Dr. MP University, India (May 2025)</li>
+        <li data-i18n="h3a">Prestigious Doctors Award – India</li>
+        <li data-i18n="h4a">Best Astro Teacher Award</li>
+        <li data-i18n="h5a">Mahan Samilitha Kartha Award</li>
+        <li data-i18n="h6a">Lifetime Achievers Award</li>
+        <li data-i18n="h7a">Certified Medical Astrological Proficiency (CAP) – 15 March 2024</li>
+      </ul>
+    </section>
+
+    <!-- NATIONAL & INTERNATIONAL AWARDS -->
+    <section class="card">
+      <h2 class="card-heading"><i class="fa-solid fa-trophy"></i> <span data-i18n="natHeading">National Awards &amp; International Recognition</span></h2>
+      <ul class="styled-list">
+        <li data-i18n="n1a">Nation First Youth Award 2026 – 12 January 2026</li>
+        <li data-i18n="n2a">Padma Shree Global Excellence Award 2026 – 20 January 2026</li>
+        <li data-i18n="n3a">Samvidhaan Gaurav Sammaan Award – 26 January 2026</li>
+        <li data-i18n="n4a">Governor Supreme Legacy Honor – 14 February 2026</li>
+        <li data-i18n="n5a">Presidential Order of Merit Certificate – 23 March 2026</li>
+        <li data-i18n="n6a">Prestigious Doctors Award – 27 March 2026</li>
+        <li data-i18n="n7a">Mahan Samilitakartha Award – National Astrologers Welfare Federation, April 2026</li>
+        <li data-i18n="n8a">Supreme World Record Award – Echohug LLC, USA – 10 May 2026</li>
+      </ul>
+    <div class="documents"><span data-word="affiliation"></span><span data-word="youth-award"></span> </a></figure></div></section>
+<section class="card">
+        <h2 class="card-heading"><i class="fa-solid fa-building-columns"></i> <span data-i18n="identityHeading">Institutional Identity</span></h2>
+        <p data-i18n="idCenter">OM Sri Sakthidharan Astro Research &amp; Training Center</p>
+        <p data-i18n="idTrademark">Thirumana Thagaval Center®</p>
+        <p data-i18n="id1">Founder: Dr. (Hon) Saravanan — Third Generation Astrologer, Master of Vedic Astrology, Astrology Researcher &amp; Consultant</p>
+        <p data-i18n="id2">Location: Sivakasi, Virudhunagar District, Tamil Nadu, India</p>
+        <p style="margin-top:8px; color:#8d6c2b; font-weight:600;" data-i18n="id3">Traditional Heritage | Professional Astrology | Research | Training | Consultation</p>
+      </section>
+    </div>
+
+    <a class="go" href="institute.html"><span data-word="applyLink"></span> →</a><footer class="footer">
+      <strong data-i18n="footerStrong">OM SRI SAKTHIDHARAN ASTRO RESEARCH &amp; TRAINING CENTER</strong><br>
+      <span data-i18n="footer">Thirumana Thagaval Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India</span>
+    </footer>
+
+  </div>
+</main>
+
+<script src="center.js?v=3"></script>
+<script>
+  const translations = {
+    en: {
+      brandSub: 'Astro Research & Training Center',
+      home: 'Home', about: 'About Us', services: 'Services', horoscope: 'Horoscope', blog: 'Blog', gallery: 'Gallery', contact: 'Contact',
+      eyebrow: 'About Our Institution & Founder',
+      h1: 'OM Sri Sakthidharan\nAstro Research & Training Center',
+      subtitle: 'Thirumana Thagaval Center® — Preserving Traditional Astrology, Advancing Vedic Knowledge',
+      badge: 'Registered Trademark | Sivakasi, Virudhunagar District, Tamil Nadu, India',
+      founderHeading: 'About the Founder – Dr. (Hon)Saravanan',
+      founderPhoto: 'Founder Photo',
+      b1: 'Third Generation Astrologer', b2: 'Master of Vedic Astrology', b3: 'Astrology Researcher & Consultant', b4: '6 Years Experience (2019–2025)',
+      p1: 'Dr. (Hon) Saravanan is a third-generation astrologer from Sivakasi, Tamil Nadu, carrying forward a distinguished family tradition. His father was a well-known astrologer in the Sivakasi region, and his grandfather was also an astrologer.',
+      p2: 'With approximately six years of astrological experience (2019–2025), he combines traditional family wisdom with formal academic education and specialised training in KP System, Nadi Astrology, Medical Astrology, Vastu, Palmistry, Numerology, and Prasannam.',
+      acadHeading: 'Academic Qualifications',
+      a1: 'Diploma in Electrical & Electronics Engineering – 2006',
+      a2: 'Bachelor of Engineering in Electrical & Electronics Engineering – 2014',
+      a3: 'Master of Vedic Astrology – Sanskrit Ancient Yoga University, Germany – July 2024',
+      a4: 'Registration No.: 2024/03/MAVA/0051',
+      eduHeading: 'Astrology Education & Training',
+      e1: 'Srihari Jodhida Vidyalayam, Theni (2019–2023)',
+      e2: 'Acharya Institute, Chennai',
+      e3: 'Gnana Gurugulam Jodhida Payirchi Nilayam, Tirupur',
+      e4: 'Heal World, Kolkata – Navagraha Astro Workshop, Palmistry & Vedic Wisdom (2021)',
+      e5: 'Sahil Kothari Trading & Consultancy – KP System & Medical Astrology (2021)',
+      e6: 'The Divine Grace – Yantra Landing Course (2022)',
+      titlesHeading: 'Professional Astrology Titles & Honours',
+      titlesIntro: 'Recognised titles and honours received in traditional and specialised astrology:',
+      t1: 'Basics of Astrology Science',
+      t2: 'Jodhida Rathna',
+      t3: 'Jodhida Kalanithi',
+      t4: 'Jodhida Vasaspathi',
+      t5: 'Jothisha Acharya',
+      t6: 'Jodhida Bramma',
+      t7: 'Jothisha Arasu',
+      t8: 'Jodhida Samrat',
+      t9: 'Jothisha Sukra',
+      t10: 'Jyothish Poorna',
+      t11: 'Vastu Samrat',
+      t12: 'Prasanna Paripurana',
+      t13: 'Numerology Specialist',
+      t14: 'Mahaan Samilitha Karthaa',
+      t15: 'Jothisha Poornima',
+      honHeading: 'Honorary Doctorates & Professional Awards',
+      h1a: 'International Honorary Doctorate – Research University for Socio-Economic Development® (October 2024)',
+      h2a: 'Honorary Doctorate – Dr. MP University, India (May 2025)',
+      h3a: 'Prestigious Doctors Award – India',
+      h4a: 'Best Astro Teacher Award',
+      h5a: 'Mahan Samilitha Kartha Award',
+      h6a: 'Lifetime Achievers Award',
+      h7a: 'Certified Medical Astrological Proficiency (CAP) – 15 March 2024',
+      natHeading: 'National Awards & International Recognition',
+      n1a: 'Nation First Youth Award 2026 – 12 January 2026',
+      n2a: 'Padma Shree Global Excellence Award 2026 – 20 January 2026',
+      n3a: 'Samvidhaan Gaurav Sammaan Award – 26 January 2026',
+      n4a: 'Governor Supreme Legacy Honor – 14 February 2026',
+      n5a: 'Presidential Order of Merit Certificate – 23 March 2026',
+      n6a: 'Prestigious Doctors Award – 27 March 2026',
+      n7a: 'Mahan Samilitakartha Award – National Astrologers Welfare Federation, April 2026',
+      n8a: 'Supreme World Record Award – Echohug LLC, USA – 10 May 2026',
+      identityHeading: 'Institutional Identity',
+      idCenter: 'OM Sri Sakthidharan Astro Research & Training Center',
+      idTrademark: 'Thirumana Thagaval Center®',
+      id1: 'Founder: Saravanan — Third Generation Astrologer, Master of Vedic Astrology, Astrology Researcher & Consultant',
+      id2: 'Location: Sivakasi, Virudhunagar District, Tamil Nadu, India',
+      id3: 'Traditional Heritage | Professional Astrology | Research | Training | Consultation',
+      footerStrong: 'OM SRI SAKTHIDHARAN ASTRO RESEARCH & TRAINING CENTER',
+      footer: 'Thirumana Thagaval Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India'
+    },
+
+    ta: {
+      brandSub: 'ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      home: 'முகப்பு', about: 'எங்களைப் பற்றி', services: 'சேவைகள்', horoscope: 'ஜாதகம்', blog: 'வலைப்பதிவு', gallery: 'படத்தொகுப்பு', contact: 'தொடர்பு',
+      eyebrow: 'எங்கள் நிறுவனம் & நிறுவனர் பற்றி',
+      h1: 'ஓம் ஸ்ரீ சக்திதரன்\nஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      subtitle: 'திருமணத் தகவல் மையம்® — பாரம்பரிய ஜோதிடத்தைப் பாதுகாத்து, வேத அறிவை முன்னேற்றுகிறது',
+      badge: 'பதிவு செய்யப்பட்ட வர்த்தக முத்திரை | சிவகாசி, விருதுநகர் மாவட்டம், தமிழ்நாடு, இந்தியா',
+      founderHeading: 'நிறுவனர் பற்றி – டாக்டர் (கௌரவம்) சரவணன்',
+      founderPhoto: 'நிறுவனர் புகைப்படம்',
+      b1: 'மூன்றாம் தலைமுறை ஜோதிடர்', b2: 'வேத ஜோதிட முதுகலை', b3: 'ஜோதிட ஆராய்ச்சியாளர் & ஆலோசகர்', b4: '6 ஆண்டு அனுபவம் (2019–2025)',
+      p1: 'டாக்டர் (கௌரவம்) சரவணன், தமிழ்நாடு சிவகாசியைச் சேர்ந்த மூன்றாம் தலைமுறை ஜோதிடர் ஆவார். இவரது தந்தையும் தாத்தாவும் சிவகாசி பகுதியில் புகழ்பெற்ற ஜோதிடர்களாக இருந்துள்ளனர்.',
+      p2: 'சுமார் ஆறு ஆண்டுகளாக (2019–2025) ஜோதிட அனுபவம் கொண்ட இவர், KP முறை, நாடி ஜோதிடம், மருத்துவ ஜோதிடம், வாஸ்து, கைரேகை, எண் கணிதம் மற்றும் பிரசன்னம் ஆகியவற்றில் சிறப்புப் பயிற்சி பெற்றுள்ளார்.',
+      acadHeading: 'கல்வித் தகுதிகள்',
+      a1: 'மின் & மின்னணு பொறியியல் டிப்ளமோ – 2006',
+      a2: 'மின் & மின்னணு பொறியியல் இளங்கலை பட்டம் – 2014',
+      a3: 'வேத ஜோதிட முதுகலை – சமஸ்கிருத் பண்டைய யோகா பல்கலைக்கழகம், ஜெர்மனி – ஜூலை 2024',
+      a4: 'பதிவு எண்: 2024/03/MAVA/0051',
+      eduHeading: 'ஜோதிடக் கல்வி & பயிற்சி',
+      e1: 'ஸ்ரீஹரி ஜோதிட வித்யாலயம், தேனி (2019–2023)',
+      e2: 'ஆச்சார்யா நிறுவனம், சென்னை',
+      e3: 'ஞான குருகுலம் ஜோதிட பயிற்சி நிலையம், திருப்பூர்',
+      e4: 'ஹீல் வேர்ல்ட், கொல்கத்தா – நவகிரக ஜோதிட பயிலரங்கு, கைரேகை & வேத ஞானம் (2021)',
+      e5: 'சாஹில் கோத்தாரி டிரேடிங் & கன்சல்டன்சி – KP முறை & மருத்துவ ஜோதிடம் (2021)',
+      e6: 'தி டிவைன் கிரேஸ் – யந்திரா லேண்டிங் பாடம் (2022)',
+      titlesHeading: 'தொழில்முறை ஜோதிட பட்டங்கள் & பெருமைகள்',
+      titlesIntro: 'பாரம்பரிய மற்றும் சிறப்பு ஜோதிடத்தில் பெற்ற அங்கீகரிக்கப்பட்ட பட்டங்கள் மற்றும் பெருமைகள்:',
+      t1: 'ஜோதிட அறிவியல் அடிப்படைகள்',
+      t2: 'ஜோதிட ரத்னா',
+      t3: 'ஜோதிட கலாநிதி',
+      t4: 'ஜோதிட வாசஸ்பதி',
+      t5: 'ஜோதிட ஆச்சார்யா',
+      t6: 'ஜோதிட பிரம்மா',
+      t7: 'ஜோதிட அரசு',
+      t8: 'ஜோதிட சம்ராட்',
+      t9: 'ஜோதிட சுக்ரா',
+      t10: 'ஜோதிஷ் பூர்ணா',
+      t11: 'வாஸ்து சம்ராட்',
+      t12: 'பிரசன்ன பரிபூரணா',
+      t13: 'எண் கணித நிபுணர்',
+      t14: 'மகான் சமிலித கர்த்தா',
+      t15: 'ஜோதிட பூர்ணிமா',
+      honHeading: 'கௌரவ டாக்டரேட்டுகள் & தொழில்முறை விருதுகள்',
+      h1a: 'சர்வதேச கௌரவ டாக்டரேட் – சமூக-பொருளாதார மேம்பாட்டுக்கான ஆராய்ச்சி பல்கலைக்கழகம்® (அக்டோபர் 2024)',
+      h2a: 'கௌரவ டாக்டரேட் – டாக்டர் எம்.பி. பல்கலைக்கழகம், இந்தியா (மே 2025)',
+      h3a: 'மதிப்புமிக்க மருத்துவர்கள் விருது – இந்தியா',
+      h4a: 'சிறந்த ஜோதிட ஆசிரியர் விருது',
+      h5a: 'மகான் சமிலித கர்த்தா விருது',
+      h6a: 'வாழ்நாள் சாதனையாளர் விருது',
+      h7a: 'சான்றளிக்கப்பட்ட மருத்துவ ஜோதிட திறன் (CAP) – 15 மார்ச் 2024',
+      natHeading: 'தேசிய விருதுகள் & சர்வதேச அங்கீகாரம்',
+      n1a: 'நேஷன் ஃபர்ஸ்ட் யூத் விருது 2026 – 12 ஜனவரி 2026',
+      n2a: 'பத்மஸ்ரீ குளோபல் எக்ஸலன்ஸ் விருது 2026 – 20 ஜனவரி 2026',
+      n3a: 'சம்விதான் கௌரவ சம்மான் விருது – 26 ஜனவரி 2026',
+      n4a: 'கவர்னர் சுப்ரீம் லெகசி ஆனர் – 14 பிப்ரவரி 2026',
+      n5a: 'ஜனாதிபதி ஆர்டர் ஆஃப் மெரிட் சான்றிதழ் – 23 மார்ச் 2026',
+      n6a: 'மதிப்புமிக்க மருத்துவர்கள் விருது – 27 மார்ச் 2026',
+      n7a: 'மகான் சமிலிதகர்த்தா விருது – தேசிய ஜோதிடர் நலன்புரி கூட்டமைப்பு, ஏப்ரல் 2026',
+      n8a: 'சுப்ரீம் உலக சாதனை விருது – எக்கோஹக் LLC, அமெரிக்கா – 10 மே 2026',
+      identityHeading: 'நிறுவன அடையாளம்',
+      idCenter: 'ஓம் ஸ்ரீ சக்திதரன் ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      idTrademark: 'திருமணத் தகவல் மையம்®',
+      id1: 'நிறுவனர்: டாக்டர் (கௌரவம்) சரவணன் — மூன்றாம் தலைமுறை ஜோதிடர், வேத ஜோதிட முதுகலை, ஜோதிட ஆராய்ச்சியாளர் & ஆலோசகர்',
+      id2: 'இடம்: சிவகாசி, விருதுநகர் மாவட்டம், தமிழ்நாடு, இந்தியா',
+      id3: 'பாரம்பரியம் | ஜோதிடம் | ஆராய்ச்சி | பயிற்சி | ஆலோசனை',
+      footerStrong: 'ஓம் ஸ்ரீ சக்திதரன் ஜோதிட ஆராய்ச்சி & பயிற்சி மையம்',
+      footer: 'திருமணத் தகவல் மையம்® | சிவகாசி, விருதுநகர் மாவட்டம், தமிழ்நாடு, இந்தியா'
+    },
+
+    hi: {
+      brandSub: 'ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      home: 'होम', about: 'हमारे बारे में', services: 'सेवाएं', horoscope: 'राशिफल', blog: 'ब्लॉग', gallery: 'गैलरी', contact: 'संपर्क',
+      eyebrow: 'हमारे संस्थान एवं संस्थापक के बारे में',
+      h1: 'ॐ श्री सक्थिधरन\nज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      subtitle: 'तिरुमना तगवल केंद्र® — पारंपरिक ज्योतिष का संरक्षण, वैदिक ज्ञान को आगे बढ़ाना',
+      badge: 'पंजीकृत ट्रेडमार्क | शिवकाशी, विरुधुनगर जिला, तमिलनाडु, भारत',
+      founderHeading: 'संस्थापक के बारे में – डॉ. (मानद)सरवणन',
+      founderPhoto: 'संस्थापक की फोटो',
+      b1: 'तीसरी पीढ़ी के ज्योतिषी', b2: 'वैदिक ज्योतिष में मास्टर डिग्री', b3: 'ज्योतिष शोधकर्ता एवं सलाहकार', b4: '6 वर्ष का अनुभव (2019–2025)',
+      p1: 'डॉ. (मानद) सरवणन तमिलनाडु के शिवकाशी से तीसरी पीढ़ी के ज्योतिषी हैं, जो अपने परिवार की प्रतिष्ठित परंपरा को आगे बढ़ा रहे हैं। उनके पिता और दादा भी शिवकाशी क्षेत्र के प्रसिद्ध ज्योतिषी थे।',
+      p2: 'लगभग छह वर्षों के ज्योतिष अनुभव (2019–2025) के साथ, वे केपी पद्धति, नाड़ी ज्योतिष, चिकित्सा ज्योतिष, वास्तु, हस्तरेखा, अंकशास्त्र और प्रश्नम में विशेष प्रशिक्षण रखते हैं।',
+      acadHeading: 'शैक्षणिक योग्यताएं',
+      a1: 'इलेक्ट्रिकल एवं इलेक्ट्रॉनिक्स इंजीनियरिंग में डिप्लोमा – 2006',
+      a2: 'इलेक्ट्रिकल एवं इलेक्ट्रॉनिक्स इंजीनियरिंग में बैचलर ऑफ इंजीनियरिंग – 2014',
+      a3: 'वैदिक ज्योतिष में मास्टर डिग्री – संस्कृत प्राचीन योग विश्वविद्यालय, जर्मनी – जुलाई 2024',
+      a4: 'पंजीकरण संख्या: 2024/03/MAVA/0051',
+      eduHeading: 'ज्योतिष शिक्षा एवं प्रशिक्षण',
+      e1: 'श्रीहरि ज्योतिष विद्यालयम, थेनी (2019–2023)',
+      e2: 'आचार्य संस्थान, चेन्नई',
+      e3: 'ज्ञान गुरुगुलम ज्योतिष प्रशिक्षण निलयम, तिरुपुर',
+      e4: 'हील वर्ल्ड, कोलकाता – नवग्रह ज्योतिष कार्यशाला, हस्तरेखा एवं वैदिक ज्ञान (2021)',
+      e5: 'साहिल कोठारी ट्रेडिंग एवं कंसल्टेंसी – केपी पद्धति एवं चिकित्सा ज्योतिष (2021)',
+      e6: 'द डिवाइन ग्रेस – यंत्र लैंडिंग कोर्स (2022)',
+      titlesHeading: 'पेशेवर ज्योतिष उपाधियां एवं सम्मान',
+      titlesIntro: 'पारंपरिक और विशेष ज्योतिष में प्राप्त मान्यता प्राप्त उपाधियां और सम्मान:',
+      t1: 'ज्योतिष विज्ञान की मूल बातें',
+      t2: 'जोधिडा रत्न',
+      t3: 'जोधिडा कलानिधि',
+      t4: 'जोधिडा वासस्पति',
+      t5: 'जोतिषा आचार्य',
+      t6: 'जोधिडा ब्रह्मा',
+      t7: 'जोतिषा अरसु',
+      t8: 'जोधिडा सम्राट',
+      t9: 'जोतिषा शुक्र',
+      t10: 'ज्योतिष पूर्णा',
+      t11: 'वास्तु सम्राट',
+      t12: 'प्रसन्न परिपूरणा',
+      t13: 'अंकशास्त्र विशेषज्ञ',
+      t14: 'महान समिलिथा कर्ता',
+      t15: 'जोतिषा पूर्णिमा',
+      honHeading: 'मानद डॉक्टरेट एवं पेशेवर पुरस्कार',
+      h1a: 'अंतर्राष्ट्रीय मानद डॉक्टरेट – सामाजिक-आर्थिक विकास अनुसंधान विश्वविद्यालय® (अक्टूबर 2024)',
+      h2a: 'मानद डॉक्टरेट – डॉ. एमपी विश्वविद्यालय, भारत (मई 2025)',
+      h3a: 'प्रतिष्ठित डॉक्टर्स अवार्ड – भारत',
+      h4a: 'सर्वश्रेष्ठ ज्योतिष शिक्षक पुरस्कार',
+      h5a: 'महान समिलिथा कर्ता पुरस्कार',
+      h6a: 'लाइफटाइम अचीवर्स अवार्ड',
+      h7a: 'प्रमाणित चिकित्सा ज्योतिष दक्षता (CAP) – 15 मार्च 2024',
+      natHeading: 'राष्ट्रीय पुरस्कार एवं अंतर्राष्ट्रीय मान्यता',
+      n1a: 'नेशन फर्स्ट यूथ अवार्ड 2026 – 12 जनवरी 2026',
+      n2a: 'पद्म श्री ग्लोबल एक्सीलेंस अवार्ड 2026 – 20 जनवरी 2026',
+      n3a: 'संविधान गौरव सम्मान पुरस्कार – 26 जनवरी 2026',
+      n4a: 'गवर्नर सुप्रीम लिगेसी ऑनर – 14 फरवरी 2026',
+      n5a: 'राष्ट्रपति ऑर्डर ऑफ मेरिट प्रमाणपत्र – 23 मार्च 2026',
+      n6a: 'प्रतिष्ठित डॉक्टर्स अवार्ड – 27 मार्च 2026',
+      n7a: 'महान समिलितकर्ता पुरस्कार – राष्ट्रीय ज्योतिषी कल्याण महासंघ, अप्रैल 2026',
+      n8a: 'सुप्रीम वर्ल्ड रिकॉर्ड अवार्ड – इकोहग LLC, अमेरिका – 10 मई 2026',
+      identityHeading: 'संस्थागत पहचान',
+      idCenter: 'ॐ श्री सक्थिधरन ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      idTrademark: 'तिरुमना तगवल केंद्र®',
+      id1: 'संस्थापक: सरवणन — तीसरी पीढ़ी के ज्योतिषी, वैदिक ज्योतिष में मास्टर, ज्योतिष शोधकर्ता एवं सलाहकार',
+      id2: 'स्थान: शिवकाशी, विरुधुनगर जिला, तमिलनाडु, भारत',
+      id3: 'पारंपरिक विरासत | पेशेवर ज्योतिष | अनुसंधान | प्रशिक्षण | परामर्श',
+      footerStrong: 'ॐ श्री सक्थिधरन ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र',
+      footer: 'तिरुमना तगवल केंद्र® | शिवकाशी, विरुधुनगर जिला, तमिलनाडु, भारत'
+    }
+  };
+
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+  function setLanguage(lang) {
+    const t = translations[lang] || translations.en;
+    document.documentElement.lang = lang; centerLanguage();
+    try {localStorage.setItem('siteLang', lang)} catch {}
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        if (key === 'h1') {
+          el.innerHTML = t[key].replace(/\n/g, '<br>');
+        } else {
+          el.textContent = t[key];
+        }
+      }
+    });
+
+    langBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed',btn.dataset.lang===lang); btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  let savedLang='en'; try {savedLang=localStorage.getItem('siteLang')||'en'} catch {}
+  setLanguage(savedLang);
+</script>
+
+</body>
+</html>

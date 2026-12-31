@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | OM Sri Sakthidharan Astro Research & Training Center</title>
+
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background: #071427;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    overflow: hidden;
+  }
+
+  /* ===== FULL STAGE (SIDEBAR RAIL + POSTER SIDE-BY-SIDE ON DESKTOP) ===== */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    background: #071427;
+  }
+
+  /* ===== DESKTOP SIDEBAR RAIL (> 1200px) ===== */
+  .sidebar-ui {
+    position: relative;
+    flex: 0 0 15.5%;
+    width: 15.5%;
+    height: 100%;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(6px, 1.2vh, 16px);
+    padding: 0 clamp(8px, 0.9vw, 16px);
+    background: linear-gradient(180deg, #061326 0%, #0a1f3d 50%, #061326 100%);
+    border-right: 2px solid rgba(202, 160, 75, 0.75);
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.55), inset -1px 0 0 rgba(245, 223, 164, 0.18);
+    overflow: hidden;
+  }
+
+  /* Decorative golden accent lines */
+  .sidebar-ui::before,
+  .sidebar-ui::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(223, 188, 108, 0.85), transparent);
+    pointer-events: none;
+  }
+  .sidebar-ui::before { top: 14%; }
+  .sidebar-ui::after  { bottom: 14%; }
+
+  .nav-item {
+    position: relative;
+    width: 100%;
+    min-height: clamp(34px, 4.8vh, 48px);
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 0.55vw, 10px);
+    padding: 0 clamp(7px, 0.75vw, 12px);
+    border-radius: 999px;
+    font-size: clamp(10px, 0.92vw, 15px);
+    font-weight: 600;
+    color: #f4e9d0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.22);
+    color: #ffffff;
+    transform: translateX(2px);
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(10px, 0.95vw, 15px);
+    width: clamp(13px, 1.15vw, 18px);
+    text-align: center;
+    color: #f0d998;
+    flex-shrink: 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    text-shadow: none;
+    box-shadow: 0 3px 12px rgba(212,168,74,0.55);
+  }
+
+  .nav-item.active i.nav-icon {
+    color: #071427;
+    text-shadow: none;
+  }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(7px, 0.65vw, 10px);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  /* Tamil on desktop sidebar */
+  html[lang="ta"] .nav-item {
+    font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(10px, 0.88vw, 14.5px);
+    padding: 0 clamp(5px, 0.55vw, 9px);
+    gap: clamp(4px, 0.45vw, 7px);
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+  }
+
+  html[lang="ta"] .nav-item i.nav-icon {
+    font-size: clamp(10px, 0.88vw, 14px);
+    width: clamp(13px, 1.05vw, 17px);
+  }
+
+  /* Hindi on desktop sidebar */
+  html[lang="hi"] .nav-item {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(11px, 0.98vw, 16px);
+    padding: 0 clamp(5px, 0.55vw, 9px);
+    gap: clamp(4px, 0.45vw, 7px);
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+  }
+
+  html[lang="hi"] .nav-item i.nav-icon {
+    font-size: clamp(11px, 0.98vw, 16px);
+    width: clamp(13px, 1.1vw, 18px);
+  }
+
+  /* ===== POSTER CONTAINER (REMAINING WIDTH, 100% VISIBLE) ===== */
+  .poster-panel {
+    position: relative;
+    flex: 1 1 auto;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .poster-panel picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .bg-hero {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* Fits 16:9 poster perfectly inside the panel */
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  .lang-switcher {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(11, 26, 46, 0.92);
+    border: 1.5px solid rgba(202, 160, 75, 0.7);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #e4d6b8;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover {
+    background: rgba(245, 223, 164, 0.14);
+    color: #f6e7c4;
+  }
+
+  .lang-btn.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    box-shadow: 0 2px 8px rgba(212,168,74,0.4);
+  }
+
+  /* ===== HAMBURGER BUTTON ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 45;
+    padding: 0;
+  }
+
+  /* Backdrop overlay for mobile drawer */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 12, 24, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 30;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .drawer-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ===== TABLET & MOBILE (≤ 1200px) ===== */
+  @media (max-width: 1200px) {
+    html, body {
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    .stage {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .poster-panel {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .bg-hero {
+      object-fit: fill;
+    }
+
+    .hamburger-btn {
+      display: flex;
+      position: absolute;
+      top: 14px;
+      left: 14px;
+    }
+
+    .drawer-backdrop {
+      display: block;
+    }
+
+    .lang-switcher {
+      top: 12px;
+      right: 12px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1.5px solid rgba(202, 160, 75, 0.7);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.7);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 35;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-ui::before,
+    .sidebar-ui::after {
+      display: none;
+    }
+
+    .sidebar-ui.open {
+      transform: translateX(0);
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item i.nav-icon {
+      font-size: 16px;
+      width: 22px;
+    }
+
+    .nav-arrow {
+      font-size: 11px;
+    }
+
+    /* Tamil in mobile/tablet drawer */
+    html[lang="ta"] .nav-item {
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      padding: 0 14px;
+      gap: 12px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+
+    html[lang="ta"] .nav-item i.nav-icon {
+      font-size: 17px;
+      width: 24px;
+    }
+
+    /* Hindi in mobile/tablet drawer */
+    html[lang="hi"] .nav-item {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      padding: 0 14px;
+      gap: 12px;
+      letter-spacing: 0;
+      line-height: 1.4;
+    }
+
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 19px;
+      width: 26px;
+    }
+  }
+
+  /* ===== PHONES (≤ 768px) ===== */
+  @media (max-width: 768px) {
+    .hamburger-btn {
+      top: 12px;
+      left: 12px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+  }
+
+  /* ===== NARROW PHONES ===== */
+  @media (max-width: 540px) {
+    .nav-item {
+      font-size: 15px;
+      min-height: 44px;
+    }
+    .nav-item i.nav-icon {
+      font-size: 15px;
+      width: 20px;
+    }
+    .nav-arrow { display: none; }
+
+    .lang-btn {
+      font-size: 10px;
+      padding: 4px 8px;
+    }
+
+    html[lang="ta"] .nav-item {
+      font-size: 16px;
+    }
+    html[lang="ta"] .nav-item i.nav-icon {
+      font-size: 16px;
+      width: 22px;
+    }
+
+    html[lang="hi"] .nav-item {
+      font-size: 18px;
+      min-height: 46px;
+    }
+    html[lang="hi"] .nav-item i.nav-icon {
+      font-size: 18px;
+      width: 24px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="responsive.css?v=3"><link rel="icon" href="logo.webp"></head>
+<body class="home">
+
+<div class="stage">
+  <!-- BACKDROP FOR MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- LANGUAGE SWITCHER (English / Tamil / Hindi) -->
+  <div class="lang-switcher" role="group" aria-label="Language switcher">
+    <button class="lang-btn active" data-lang="en" type="button">English</button>
+    <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+    <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
+  </div>
+
+  <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-controls="sidebarNav" aria-label="Open navigation" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar-ui" id="sidebarNav">
+    <a href="index.html" class="nav-item nav-home active">
+      <i class="fa-solid fa-house nav-icon"></i>
+      <span data-i18n="home">Home</span>
+    </a>
+    <a href="about.html" class="nav-item nav-about">
+      <i class="fa-regular fa-user nav-icon"></i>
+      <span data-i18n="about">About Us</span>
+    </a>
+    <a href="services.html" class="nav-item nav-services">
+      <i class="fa-solid fa-star-of-david nav-icon"></i>
+      <span data-i18n="services">Services</span>
+      <i class="fa-solid fa-chevron-right nav-arrow"></i>
+    </a>
+    <a href="horoscope.html" class="nav-item nav-horoscope">
+      <i class="fa-solid fa-dharmachakra nav-icon"></i>
+      <span data-i18n="horoscope">Horoscope</span>
+      <i class="fa-solid fa-chevron-right nav-arrow"></i>
+    </a>
+    <a href="blog.html" class="nav-item nav-blog">
+      <i class="fa-solid fa-award nav-icon"></i>
+      <span data-i18n="blog">Blog</span>
+    </a>
+    <a href="gallery.html" class="nav-item nav-gallery">
+      <i class="fa-solid fa-images nav-icon"></i>
+      <span data-i18n="gallery">Gallery</span>
+    </a>
+    <a href="institute.html" class="nav-item"><i class="nav-icon fa-solid fa-book-open"></i><span data-word="institute"></span></a>
+  <a href="contact.html" class="nav-item nav-contact">
+      <i class="fa-solid fa-phone nav-icon"></i>
+      <span data-i18n="contact">Contact</span>
+    </a>
+  </aside>
+
+  <!-- POSTER PANEL (100% VISIBLE, NEVER COVERED BY SIDEBAR) -->
+  <main class="cover"><div class="scene"><svg class="statue" role="img" aria-label="Lord Murugan, Batu Caves, Malaysia" viewBox="158 42 277 670"><defs><clipPath id="outline"><path clip-rule="evenodd" d="M166 705L169 686L168 620L170 434L173 271Q179 212 226 194L228 174Q189 155 224 119L237 103L258 129Q272 152 254 167L241 174L241 190L250 186L269 138Q272 107 286 91L282 81L297 65L297 57L306 48L315 56L315 64L328 82L324 92Q340 110 338 141L356 195Q406 201 421 292Q435 303 418 306L415 456L411 641L411 694Q421 693 424 707L390 707L387 507L378 539L373 547L375 563L365 569L371 584L363 592L365 608L359 614L361 630L350 641L355 655L337 670L338 691L356 698L367 706Z M208 327L227 315L226 370L205 411Z M201 480L188 684L213 683L217 673L220 556L207 510Z M226 604L225 672L230 682L258 684L251 667L235 658L238 645Z M235 314L234 335L244 329Z M366 351L379 366L386 305L373 321Z M273 139L264 140L264 154Z"/></clipPath></defs><image href="murugan.jpg" width="574" height="768" clip-path="url(#outline)"/></svg><div class="titles"><img id="astroLogo" alt="OM Sri Sakthidharan Astro Research &amp; Training Center" width="118" height="118"><h1><span data-i18n="p0">OM Sri Sakthidharan</span></h1><div class="ornament">❦</div><h2><span data-i18n="p1">Astro Research & Training Center</span><br><span data-i18n="p2">Thirumana Thagaval Center®</span></h2><div class="matrimony"><span data-word="matrimony">Matrimony</span><strong data-word="soon">Coming soon</strong></div><p><span data-i18n="p3">Registered Trademark · Sivakasi, Virudhunagar District, Tamil Nadu, India</span></p><div class="motto"><span data-i18n="p4">Preserving Traditional Astrology · Advancing Vedic Knowledge · Guiding Future Generations</span></div></div><div class="offerings"><a href="horoscope.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><path transform="rotate(0 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(30 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(60 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(90 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(120 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(150 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(180 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(210 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(240 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(270 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(300 24 24)" d="M24 4v8M24 15v5"/><path transform="rotate(330 24 24)" d="M24 4v8M24 15v5"/></svg><span data-i18n="p5">Tamil Astrology</span></a><a href="horoscope.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4H44V44H4ZM4 4L44 44M4 44L44 4M24 4L44 24L24 44L4 24Z"/><circle cx="24" cy="24" r="5"/></svg><span data-i18n="p6">Horoscope Analysis</span></a><a href="services.html#consult"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4Q20 2 19 10L15 25L5 37L12 44L24 32L36 44L43 37L33 25L29 10Q28 2 24 4V32M8 34L15 41M40 34L33 41M19 30L22 12M29 30L26 12"/></svg><span data-i18n="p7">Remedies & Spiritual Guidance</span></a><a href="services.html#consult"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 43H45M8 43V33H40V43M6 33H42L37 26H11L6 33M9 26H39L34 19H14L9 26M12 19H36L31 12H17L12 19M17 12L24 4L31 12M21 43V36H27V43M24 4V1"/></svg><span data-i18n="p8">Pooja Services</span></a><a href="services.html#consult"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 17L12 7H36L45 17L24 42ZM3 17H45M12 7L17 17L24 7L31 17L36 7M17 17L24 42L31 17"/></svg><span data-i18n="p9">Gemstone Recommendations</span></a><a href="horoscope.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 44L7 28Q5 22 11 25L16 30V10Q19 5 22 10V23V5Q25 1 28 5V23V8Q31 4 34 8V24V14Q40 10 40 16V29Q40 39 34 44ZM16 30Q24 29 26 38M20 26L34 31M24 30L31 26"/></svg><span data-i18n="p10">Palmistry</span></a></div><div class="banner"><span data-i18n="p11">Vel Vel Muruga…</span></div></div><div class="home-info"><div class="quick"><a class="go" href="institute.html"><span data-word="applyLink"></span> →</a><a class="go" href="research.html"><span data-word="papers"></span> →</a><a class="whats" href="https://wa.me/message/PJGYUUO4VIC4M1">WhatsApp ↗</a></div><div class="two-col">
+        <section class="card-dark">
+          <h2 class="card-heading"><i class="fa-solid fa-eye"></i> <span data-i18n="visionHeading">Our Vision</span></h2>
+          <p data-i18n="v1">To preserve, promote and develop traditional Indian astrology through systematic learning, research, training and knowledge-sharing activities while connecting traditional wisdom with contemporary approaches.</p>
+        </section>
+
+        <section class="card-dark">
+          <h2 class="card-heading"><i class="fa-solid fa-bullseye"></i> <span data-i18n="missionHeading">Our Mission</span></h2>
+          <ul class="styled-list">
+            <li data-i18n="m1">To preserve the traditional astrological heritage passed down through generations</li>
+            <li data-i18n="m2">To promote Vedic Astrology and traditional methodologies</li>
+            <li data-i18n="m3">To conduct astrology research and educational programmes</li>
+            <li data-i18n="m4">To provide professional astrology consultation</li>
+            <li data-i18n="m5">To encourage the next generation to learn traditional astrological sciences</li>
+            <li data-i18n="m6">To create awareness of Indian astrological heritage at national and international levels</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="reach"><div><h2><span data-word="reach"></span></h2><address>Karthick Pavanam 1/6, North Street<br>M. Duraisamypuram, Mamsapuram Post<br>Sivakasi – 626124, Virudhunagar Dist<br>Tamil Nadu, India</address><a href="https://maps.app.goo.gl/WeCcZ25wV4aqvmXH6?g_st=aw"><span data-word="mapLink"></span> ↗</a></div><div class="channels"><a href="tel:+918110890738">+91 81108 90738</a> <a href="tel:+919790566315">+91 97905 66315</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=s.m.velmurugen%40gmail.com" target="_blank" rel="noopener noreferrer">s.m.velmurugen@gmail.com</a><a class="whats" href="https://wa.me/message/PJGYUUO4VIC4M1">WhatsApp ↗</a><a href="https://www.youtube.com/@DrVelsAstroResearcher">YouTube ↗</a></div></section></div></main>
+</div>
+
+<script src="center.js?v=3"></script>
+<script>
+  // Sidebar hamburger + backdrop
+  const translations = {
+    en: {
+      visionHeading: 'Our Vision',
+      v1: 'To preserve, promote and develop traditional Indian astrology through systematic learning, research, training and knowledge-sharing activities while connecting traditional wisdom with contemporary approaches.',
+      missionHeading: 'Our Mission',
+      m1: 'To preserve the traditional astrological heritage passed down through generations',
+      m2: 'To promote Vedic Astrology and traditional methodologies',
+      m3: 'To conduct astrology research and educational programmes',
+      m4: 'To provide professional astrology consultation',
+      m5: 'To encourage the next generation to learn traditional astrological sciences',
+      m6: 'To create awareness of Indian astrological heritage at national and international levels',
+
+      home: 'Home',
+      about: 'About Us',
+      services: 'Services',
+      horoscope: 'Horoscope',
+      blog: 'Blog',
+      gallery: 'Gallery',
+      contact: 'Contact',
+      "p0": "OM Sri Sakthidharan", "p1": "Astro Research & Training Center", "p2": "Thirumana Thagaval Center®", "p3": "Registered Trademark · Sivakasi, Virudhunagar District, Tamil Nadu, India", "p4": "Preserving Traditional Astrology · Advancing Vedic Knowledge · Guiding Future Generations", "p5": "Tamil Astrology", "p6": "Horoscope Analysis", "p7": "Remedies & Spiritual Guidance", "p8": "Pooja Services", "p9": "Gemstone Recommendations", "p10": "Palmistry", "p11": "Vel Vel Muruga…"
+    },
+    ta: {
+      visionHeading: 'எங்கள் தொலைநோக்குப் பார்வை',
+      v1: 'தொன்மையான இந்திய ஜோதிடக் கலையின் பாரம்பரிய அறிவையும், வேத ஜோதிட முறைகளையும் பாதுகாத்து, ஆராய்ச்சி, பயிற்சி மற்றும் அறிவுப் பகிர்வு மூலம் அடுத்த தலைமுறைக்குக் கொண்டு செல்வதே எங்களது நோக்கமாகும்.',
+      missionHeading: 'எங்கள் நோக்கம்',
+      m1: 'தலைமுறை தலைமுறையாக வந்த ஜோதிடப் பாரம்பரியத்தைப் பாதுகாத்தல்',
+      m2: 'வேத ஜோதிட அறிவை வளர்த்தல்',
+      m3: 'பாரம்பரிய மற்றும் நவீன ஜோதிட முறைகளில் ஆராய்ச்சிகளை ஊக்குவித்தல்',
+      m4: 'ஜோதிடப் பயிற்சி மற்றும் கல்வி நிகழ்ச்சிகளை நடத்துதல்',
+      m5: 'அடுத்த தலைமுறையினருக்கு ஜோதிட அறிவைப் பரப்புதல்',
+      m6: 'தேசிய மற்றும் சர்வதேச அளவில் இந்திய ஜோதிட பாரம்பரியம் குறித்த விழிப்புணர்வை உருவாக்குதல்',
+
+      home: 'முகப்பு',
+      about: 'எங்களைப் பற்றி',
+      services: 'சேவைகள்',
+      horoscope: 'ஜாதகம்',
+      blog: 'வலைப்பதிவு',
+      gallery: 'படத்தொகுப்பு',
+      contact: 'தொடர்பு',
+      "p0": "ஓம் ஸ்ரீ சக்திதரன்", "p1": "ஜோதிட ஆராய்ச்சி மற்றும் பயிற்சி மையம்", "p2": "திருமண தகவல் மையம்®", "p3": "பதிவு செய்யப்பட்ட வணிகச் சின்னம் · சிவகாசி, விருதுநகர் மாவட்டம், தமிழ்நாடு, இந்தியா", "p4": "பாரம்பரிய ஜோதிடத்தைப் பாதுகாப்போம் · வேத அறிவை வளர்ப்போம் · அடுத்த தலைமுறைக்கு வழிகாட்டுவோம்", "p5": "தமிழ் ஜோதிடம்", "p6": "ஜாதக ஆய்வு", "p7": "பரிகாரங்கள் மற்றும் ஆன்மிக வழிகாட்டல்", "p8": "பூஜை சேவைகள்", "p9": "ரத்தினக் கல் பரிந்துரைகள்", "p10": "கைரேகை", "p11": "வேல் வேல் முருகா…"
+    },
+    hi: {
+      visionHeading: 'हमारा दृष्टिकोण',
+      v1: 'पारंपरिक भारतीय ज्योतिष को व्यवस्थित शिक्षण, अनुसंधान, प्रशिक्षण और ज्ञान-साझाकरण गतिविधियों के माध्यम से संरक्षित, प्रोत्साहित और विकसित करना तथा पारंपरिक ज्ञान को समकालीन दृष्टिकोण से जोड़ना।',
+      missionHeading: 'हमारा मिशन',
+      m1: 'पीढ़ियों से चली आ रही पारंपरिक ज्योतिष विरासत का संरक्षण करना',
+      m2: 'वैदिक ज्योतिष और पारंपरिक पद्धतियों को बढ़ावा देना',
+      m3: 'ज्योतिष अनुसंधान और शैक्षिक कार्यक्रम आयोजित करना',
+      m4: 'पेशेवर ज्योतिष परामर्श प्रदान करना',
+      m5: 'अगली पीढ़ी को पारंपरिक ज्योतिष विज्ञान सीखने के लिए प्रोत्साहित करना',
+      m6: 'राष्ट्रीय और अंतर्राष्ट्रीय स्तर पर भारतीय ज्योतिष विरासत के प्रति जागरूकता पैदा करना',
+
+      home: 'होम',
+      about: 'हमारे बारे में',
+      services: 'सेवाएं',
+      horoscope: 'राशिफल',
+      blog: 'ब्लॉग',
+      gallery: 'गैलरी',
+      contact: 'संपर्क',
+      "p0": "ॐ श्री सक्थिधरन", "p1": "ज्योतिष अनुसंधान एवं प्रशिक्षण केंद्र", "p2": "तिरुमना तगवल केंद्र®", "p3": "पंजीकृत ट्रेडमार्क · शिवकाशी, विरुधुनगर ज़िला, तमिलनाडु, भारत", "p4": "पारंपरिक ज्योतिष का संरक्षण · वैदिक ज्ञान का विस्तार · भावी पीढ़ियों का मार्गदर्शन", "p5": "तमिल ज्योतिष", "p6": "कुंडली विश्लेषण", "p7": "उपाय एवं आध्यात्मिक मार्गदर्शन", "p8": "पूजा सेवाएँ", "p9": "रत्न संबंधी सुझाव", "p10": "हस्तरेखा विज्ञान", "p11": "वेल वेल मुरुगा…"
+    }
+  };
+
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+
+
+
+  function setLanguage(lang) {
+    const t = translations[lang] || translations.en;
+
+    document.documentElement.lang = lang; centerLanguage();
+    try {localStorage.setItem('siteLang', lang)} catch {}
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.textContent = t[key];
+    });
+
+  
+  
+  
+
+    langBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed',btn.dataset.lang===lang); btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  let savedLang='en'; try {savedLang=localStorage.getItem('siteLang')||'en'} catch {}
+  setLanguage(savedLang);
+</script>
+
+</body>
+</html>
