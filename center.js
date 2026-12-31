@@ -28,6 +28,9 @@ setupNavigation()
 // Optional official documents. Enter a relative filename or a shareable https URL.
 const centerFiles = { logo:'logo.webp', paper:'', application:'' };
 const words={
+ muhurtham:['Muhurtham','முகூர்த்தம்','मुहूर्त'],
+ muhurthamDesc:['Choose an auspicious date and time for a wedding, housewarming or new venture. Share the event location and your preferred dates.','திருமணம், புதுமனை புகுவிழா அல்லது புதிய தொழில் தொடங்க நல்ல நாள் மற்றும் நேரம் தேர்வு செய்யலாம். நிகழ்ச்சி நடைபெறும் இடத்தையும் விருப்பத் தேதிகளையும் தெரிவிக்கவும்.','विवाह, गृह प्रवेश या नए व्यवसाय के लिए शुभ तिथि और समय चुनें। कार्यक्रम का स्थान और अपनी पसंद की तारीखें बताएं।'],
+ payment:['Consultation and course fees · UPI QR','ஆலோசனை மற்றும் பயிற்சிக் கட்டணம் · UPI QR','परामर्श और पाठ्यक्रम शुल्क · UPI QR'],
  matrimony:['Matrimony','திருமணத் தகவல் சேவை','विवाह परिचय सेवा'],
  soon:['Coming soon','விரைவில்','जल्द आ रही है'],
  recognition:['Saravanan with his awards and certificates','விருதுகள் மற்றும் சான்றிதழ்களுடன் சரவணன்','अपने पुरस्कारों और प्रमाणपत्रों के साथ सरवणन'],
